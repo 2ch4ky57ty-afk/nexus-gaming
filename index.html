@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS GAMING</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#080d18;color:white;font-family:Arial,sans-serif}
+header{background:#101a2d;padding:22px 8%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #153d70}
+.logo{font-size:27px;font-weight:bold;color:#168cff}
+nav a{color:white;text-decoration:none;margin-left:20px}
+.hero{text-align:center;padding:100px 20px;background:linear-gradient(135deg,#07152d,#102c55,#080d18)}
+.hero h1{font-size:55px;margin-bottom:20px}
+.hero span{color:#168cff}
+.hero p{color:#c3d5ec;font-size:18px;margin-bottom:30px}
+.btn{display:inline-block;background:#087cf0;color:white;padding:14px 25px;border-radius:8px;text-decoration:none;font-weight:bold}
+section{padding:60px 8%}
+h2{font-size:30px;margin-bottom:30px}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+.card{background:#111d32;border:1px solid #1d3d66;border-radius:12px;padding:25px;transition:.3s}
+.card:hover{transform:translateY(-5px);border-color:#168cff}
+.card .emoji{font-size:45px;margin-bottom:15px}
+.card h3{margin-bottom:12px;color:#42a5ff}
+.card p{color:#b6c6dc;line-height:1.6}
+.news{background:#0d1729;border-radius:12px;padding:25px;margin-bottom:15px}
+footer{text-align:center;padding:30px;background:#101a2d;color:#91a5c1}
+@media(max-width:600px){header{flex-direction:column;gap:18px}.hero h1{font-size:38px}nav a{margin:0 7px;font-size:14px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">NEXUS GAMING</div>
+<nav>
+<a href="#accueil">Accueil</a>
+<a href="#jeux">Jeux</a>
+<a href="#actualites">Actualités</a>
+</nav>
+</header>
+
+<div class="hero" id="accueil">
+<h1>BIENVENUE SUR <span>NEXUS GAMING</span></h1>
+<p>Ton univers gaming commence ici.</p>
+<a href="#jeux" class="btn">Découvrir les jeux</a>
+</div>
+
+<section id="jeux">
+<h2>🎮 Nos jeux populaires</h2>
+<div class="games">
+<div class="card">
+<div class="emoji">🚗</div>
+<h3>GTA 5</h3>
+<p>Retrouve les dernières actualités et astuces de GTA 5.</p>
+</div>
+<div class="card">
+<div class="emoji">⚔️</div>
+<h3>Fortnite</h3>
+<p>Découvre les nouveautés et les événements Fortnite.</p>
+</div>
+<div class="card">
+<div class="emoji">⛏️</div>
+<h3>Minecraft</h3>
+<p>Explore les nouveautés et les idées de construction.</p>
+</div>
+<div class="card">
+<div class="emoji">⚽</div>
+<h3>EA SPORTS FC</h3>
+<p>Retrouve les actualités du football virtuel.</p>
+</div>
+</div>
+</section>
+
+<section id="actualites">
+<h2>📰 Actualités gaming</h2>
+<div class="news">
+<h3>Bienvenue sur NEXUS GAMING !</h3>
+<p>Notre aventure gaming commence maintenant. De nombreuses nouveautés arrivent !</p>
+</div>
+<div class="news">
+<h3>Un site fait pour les gamers</h3>
+<p>Retrouve bientôt des guides, des tests et des actualités.</p>
+</div>
+</section>
+
+<footer>
+<p>© 2026 NEXUS GAMING - Tous droits réservés.</p>
+<p>Le monde du gaming à portée de clic.</p>
+</footer>
+
+</body>
+</html>
