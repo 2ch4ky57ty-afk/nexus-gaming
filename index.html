@@ -109,5 +109,68 @@ sb_publishable_fH-iPES-JecJeSS0-cRlPQ_5FZFlVLf
     SUPABASE_KEY
   );
 </script>
+<section id="auth" style="padding:30px;text-align:center;background:#101a35;color:white;">
+  <h2>Compte NEXUS GAMING</h2>
+
+  <input id="email" type="email" placeholder="Ton adresse e-mail">
+  <br><br>
+
+  <input id="password" type="password" placeholder="Ton mot de passe">
+  <br><br>
+
+  <input id="username" type="text" placeholder="Ton pseudo">
+  <br><br>
+
+  <button onclick="inscription()">Créer mon compte</button>
+  <button onclick="connexion()">Se connecter</button>
+
+  <p id="auth-message"></p>
+</section>
+
+<script>
+async function inscription() {
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+  const username = document.getElementById("username").value;
+
+  if (!email || !password || !username) {
+    document.getElementById("auth-message").textContent = "Remplis tous les champs.";
+    return;
+  }
+
+  const { data, error } = await supabaseClient.auth.signUp({
+    email,
+    password
+  });
+
+  if (error) {
+    document.getElementById("auth-message").textContent = error.message;
+    return;
+  }
+
+  const { error: profileError } = await supabaseClient
+    .from("profiles")
+    .insert({
+      id: data.user.id,
+      username: username
+    });
+
+  document.getElementById("auth-message").textContent =
+    profileError ? profileError.message : "Compte créé ! Vérifie tes e-mails.";
+}
+
+async function connexion() {
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+
+  const { error } = await supabaseClient.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  document.getElementById("auth-message").textContent =
+    error ? error.message : "Connexion réussie !";
+}
+</script>
 </body>
 </html>
