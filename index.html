@@ -107,7 +107,7 @@ footer{text-align:center;padding:30px;background:#101a2d;color:#9eb2ce}
 
   <button type="button" onclick="inscription()">Créer mon compte</button>
   <button type="button" onclick="connexion()">Se connecter</button>
-
+<button type="button" onclick="deconnexion()">Se déconnecter</button>
   <p id="auth-message"></p>
 </div>
 </section>
@@ -183,6 +183,12 @@ async function connexion() {
 
   document.getElementById("auth-message").textContent =
     error ? error.message : "Connexion réussie !";
+}
+  async function deconnexion() {
+  const { error } = await supabaseClient.auth.signOut();
+
+  document.getElementById("auth-message").textContent =
+    error ? error.message : "Déconnexion réussie !";
 }
 </script>
 </body>
