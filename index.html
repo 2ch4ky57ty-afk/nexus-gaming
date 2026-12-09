@@ -111,6 +111,7 @@ footer{text-align:center;padding:30px;background:#101a2d;color:#9eb2ce}
 <a href="#communaute">Communauté</a>
 <a href="#actualites">Actualités</a>
 <a href="#compte">Mon compte</a>
+  <a href="#classement">Classement</a>
 </nav>
 </header>
 
@@ -300,7 +301,23 @@ Le catalogue présente des jeux externes. Leur lancement se fait sur leur platef
 </section>
   
   
+<section id="classement">
+  <h2>🏆 Classement NEXUS</h2>
+  <p style="color:#bdcce0;margin-bottom:25px">
+    Les meilleurs joueurs de NEXUS GAMING !
+  </p>
 
+  <div class="card" style="max-width:800px;margin:auto">
+    <div id="nexus-leaderboard">
+      Chargement du classement...
+    </div>
+
+    <button onclick="chargerClassement()">
+      Actualiser le classement
+    </button>
+  </div>
+</section>
+  
 <section id="tournois">
 <h2>🏆 Tournois</h2>
 <div class="grid">
@@ -653,6 +670,57 @@ function filtrerJeuxNexus() {
 
   document.getElementById("nexus-no-games").hidden = visible !== 0;
 }
+
+async function chargerClassement() {
+  const container = document.getElementById("nexus-leaderboard");
+
+  if (!container) return;
+
+  container.textContent = "Chargement du classement...";
+
+  const { data, error } = await supabaseClient.rpc(
+    "get_nexus_xp_leaderboard"
+  );
+
+  if (error) {
+    container.textContent = "Impossible de charger le classement.";
+    console.error(error);
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    container.textContent = "Aucun joueur pour le moment.";
+    return;
+  }
+
+  container.replaceChildren();
+
+  data.forEach(player => {
+    const row = document.createElement("div");
+
+    row.style.cssText =
+      "display:flex;justify-content:space-between;gap:12px;padding:14px 5px;border-bottom:1px solid #25405f;flex-wrap:wrap";
+
+    const name = document.createElement("strong");
+    const rank = Number(player.rank_position);
+
+    const medal = rank === 1 ? "🥇" :
+                  rank === 2 ? "🥈" :
+                  rank === 3 ? "🥉" : "#" + rank;
+
+    name.textContent = medal + " " + player.username;
+
+    const stats = document.createElement("span");
+    stats.style.color = "#42a5ff";
+    stats.textContent =
+      "Niveau " + player.level + " · " + player.xp + " XP";
+
+    row.append(name, stats);
+    container.appendChild(row);
+  });
+}
+
+chargerClassement();
 
 restaurerSession();
 </script>
