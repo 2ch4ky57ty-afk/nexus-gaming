@@ -28,6 +28,7 @@ h2{font-size:30px;margin-bottom:25px}
 .card h3{color:#42a5ff;margin-bottom:12px}
 .card p{color:#bdcce0;line-height:1.5}
 .tag{color:#168cff;font-size:13px;margin-top:12px}
+
 .account-box{max-width:520px;margin:auto;text-align:center}
 .account-box input{
   padding:13px;
@@ -50,7 +51,46 @@ h2{font-size:30px;margin-bottom:25px}
 .account-box button:hover{background:#0064ca}
 #auth-message{margin-top:15px;color:#c3d5ec}
 #player-info{margin-top:12px;color:#42a5ff;font-size:20px;font-weight:bold}
+
+#xp-panel{
+  margin-top:25px;
+  text-align:left;
+  background:#0b172b;
+  border:1px solid #254a78;
+  border-radius:10px;
+  padding:18px;
+}
+.xp-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:13px;
+}
+#level-label{color:#42a5ff;font-size:18px}
+#xp-label{color:#fff;font-weight:bold}
+.xp-track{
+  height:14px;
+  width:100%;
+  background:#263750;
+  border-radius:20px;
+  overflow:hidden;
+}
+#xp-fill{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,#087cf0,#42a5ff);
+  border-radius:20px;
+  transition:width .5s ease;
+}
+#xp-next{
+  color:#bdcce0;
+  font-size:13px;
+  margin-top:10px;
+}
+
 footer{text-align:center;padding:30px;background:#101a2d;color:#9eb2ce}
+
 @media(max-width:600px){
  header{flex-direction:column}
  nav{justify-content:center}
@@ -169,6 +209,21 @@ maxlength="24">
 
 <p id="auth-message" aria-live="polite"></p>
 <p id="player-info" aria-live="polite"></p>
+
+<!-- SYSTEME XP -->
+<div id="xp-panel" hidden>
+  <div class="xp-top">
+    <strong id="level-label">Niveau 1</strong>
+    <strong id="xp-label">0 XP</strong>
+  </div>
+
+  <div class="xp-track">
+    <div id="xp-fill"></div>
+  </div>
+
+  <p id="xp-next">0 / 100 XP pour atteindre le niveau 2</p>
+</div>
+
 </div>
 </section>
 
@@ -189,24 +244,57 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_KEY
 );
 
-// AFFICHER LE PROFIL DU JOUEUR
+// AFFICHER LE PROFIL ET LES XP
 async function afficherProfil(user) {
   const playerInfo = document.getElementById("player-info");
   const usernameInput = document.getElementById("username");
+  const xpPanel = document.getElementById("xp-panel");
 
   const { data: profile, error } = await supabaseClient
     .from("profiles")
-    .select("username")
+    .select("username, xp")
     .eq("id", user.id)
     .maybeSingle();
 
+  if (error) {
+    xpPanel.hidden = true;
+    playerInfo.textContent =
+      "Bienvenue sur NEXUS, " +
+      (user.user_metadata?.username || "Joueur") + " !";
+
+    document.getElementById("auth-message").textContent =
+      "Profil chargé, mais les XP sont indisponibles : " + error.message;
+    return;
+  }
+
   const username =
-    (!error && profile && profile.username) ||
+    (profile && profile.username) ||
     user.user_metadata?.username ||
     usernameInput.value.trim() ||
     "Joueur NEXUS";
 
+  const xp = profile ? Math.max(0, Number(profile.xp) || 0) : 0;
+
   playerInfo.textContent = "Bienvenue sur NEXUS, " + username + " !";
+
+  // CALCUL DU NIVEAU
+  const level = Math.floor(xp / 100) + 1;
+  const xpInLevel = xp % 100;
+  const progress = xpInLevel;
+
+  document.getElementById("level-label").textContent =
+    "Niveau " + level;
+
+  document.getElementById("xp-label").textContent =
+    xp + " XP";
+
+  document.getElementById("xp-fill").style.width =
+    progress + "%";
+
+  document.getElementById("xp-next").textContent =
+    xpInLevel + " / 100 XP pour atteindre le niveau " + (level + 1);
+
+  xpPanel.hidden = false;
 }
 
 // INSCRIPTION
@@ -296,6 +384,7 @@ async function connexion() {
 async function deconnexion() {
   const message = document.getElementById("auth-message");
   const playerInfo = document.getElementById("player-info");
+  const xpPanel = document.getElementById("xp-panel");
 
   const { error } = await supabaseClient.auth.signOut();
 
@@ -306,9 +395,10 @@ async function deconnexion() {
 
   message.textContent = "Déconnexion réussie !";
   playerInfo.textContent = "";
+  xpPanel.hidden = true;
 }
 
-// RESTAURER LA SESSION SI LE JOUEUR EST DEJA CONNECTE
+// RESTAURER LA SESSION
 async function restaurerSession() {
   const { data, error } = await supabaseClient.auth.getSession();
 
