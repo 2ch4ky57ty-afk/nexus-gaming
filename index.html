@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NEXUS GAMING</title>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#080d18;color:white;font-family:Arial,sans-serif}
@@ -26,10 +28,37 @@ h2{font-size:30px;margin-bottom:25px}
 .card h3{color:#42a5ff;margin-bottom:12px}
 .card p{color:#bdcce0;line-height:1.5}
 .tag{color:#168cff;font-size:13px;margin-top:12px}
+.account-box{max-width:520px;margin:auto;text-align:center}
+.account-box input{
+  padding:13px;
+  width:100%;
+  margin:10px 0;
+  border-radius:6px;
+  border:1px solid #294c75;
+  font-size:15px;
+}
+.account-box button{
+  background:#087cf0;
+  color:white;
+  border:0;
+  border-radius:6px;
+  padding:12px 16px;
+  margin:5px 2px;
+  cursor:pointer;
+  font-weight:bold;
+}
+.account-box button:hover{background:#0064ca}
+#auth-message{margin-top:15px;color:#c3d5ec}
+#player-info{margin-top:12px;color:#42a5ff;font-size:20px;font-weight:bold}
 footer{text-align:center;padding:30px;background:#101a2d;color:#9eb2ce}
-@media(max-width:600px){header{flex-direction:column}nav{justify-content:center}.hero{padding:70px 15px}}
+@media(max-width:600px){
+ header{flex-direction:column}
+ nav{justify-content:center}
+ .hero{padding:70px 15px}
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -64,8 +93,18 @@ footer{text-align:center;padding:30px;background:#101a2d;color:#9eb2ce}
 <section id="tournois">
 <h2>🏆 Tournois</h2>
 <div class="grid">
-<div class="card"><div class="emoji">🥇</div><h3>Tournois NEXUS</h3><p>Des compétitions gratuites organisées par NEXUS GAMING.</p><div class="tag">BIENTÔT DISPONIBLE</div></div>
-<div class="card"><div class="emoji">🎯</div><h3>Créer un tournoi</h3><p>Organise tes propres compétitions avec tes amis.</p><div class="tag">BIENTÔT DISPONIBLE</div></div>
+<div class="card">
+<div class="emoji">🥇</div>
+<h3>Tournois NEXUS</h3>
+<p>Des compétitions gratuites organisées par NEXUS GAMING.</p>
+<div class="tag">BIENTÔT DISPONIBLE</div>
+</div>
+<div class="card">
+<div class="emoji">🎯</div>
+<h3>Créer un tournoi</h3>
+<p>Organise tes propres compétitions avec tes amis.</p>
+<div class="tag">BIENTÔT DISPONIBLE</div>
+</div>
 </div>
 </section>
 
@@ -81,34 +120,55 @@ footer{text-align:center;padding:30px;background:#101a2d;color:#9eb2ce}
 <section id="communaute">
 <h2>👥 Communauté</h2>
 <div class="grid">
-<div class="card"><div class="emoji">💬</div><h3>Messagerie</h3><p>Discute avec les autres joueurs.</p><div class="tag">BIENTÔT DISPONIBLE</div></div>
-<div class="card"><div class="emoji">⭐</div><h3>Profils et niveaux</h3><p>Gagne de l'expérience et collectionne les badges.</p><div class="tag">BIENTÔT DISPONIBLE</div></div>
+<div class="card">
+<div class="emoji">💬</div>
+<h3>Messagerie</h3>
+<p>Discute avec les autres joueurs.</p>
+<div class="tag">BIENTÔT DISPONIBLE</div>
+</div>
+<div class="card">
+<div class="emoji">⭐</div>
+<h3>Profils et niveaux</h3>
+<p>Gagne de l'expérience et collectionne les badges.</p>
+<div class="tag">BIENTÔT DISPONIBLE</div>
+</div>
 </div>
 </section>
 
 <section id="actualites">
 <h2>📰 Actualités gaming</h2>
-<div class="card"><h3>Bienvenue sur NEXUS GAMING !</h3><p>Notre plateforme gaming se construit progressivement. De nouvelles fonctionnalités arrivent bientôt.</p></div>
+<div class="card">
+<h3>Bienvenue sur NEXUS GAMING !</h3>
+<p>Notre plateforme gaming se construit progressivement. De nouvelles fonctionnalités arrivent bientôt.</p>
+</div>
 </section>
 
 <section id="compte">
 <h2>👤 Espace joueur</h2>
-<div class="card" style="max-width:520px;margin:auto;text-align:center">
-  <h3>Ton compte NEXUS</h3>
 
-  <input id="email" type="email" placeholder="Ton adresse e-mail"
-  style="padding:12px;width:100%;margin:10px 0">
+<div class="card account-box">
+<h3>Ton compte NEXUS</h3>
 
-  <input id="password" type="password" placeholder="Ton mot de passe"
-  style="padding:12px;width:100%;margin:10px 0">
+<input id="email" type="email"
+placeholder="Ton adresse e-mail"
+autocomplete="email">
 
-  <input id="username" type="text" placeholder="Ton pseudo"
-  style="padding:12px;width:100%;margin:10px 0">
+<input id="password" type="password"
+placeholder="Ton mot de passe"
+autocomplete="current-password">
 
-  <button type="button" onclick="inscription()">Créer mon compte</button>
-  <button type="button" onclick="connexion()">Se connecter</button>
+<input id="username" type="text"
+placeholder="Ton pseudo"
+maxlength="24">
+
+<div>
+<button type="button" onclick="inscription()">Créer mon compte</button>
+<button type="button" onclick="connexion()">Se connecter</button>
 <button type="button" onclick="deconnexion()">Se déconnecter</button>
-  <p id="auth-message"></p>
+</div>
+
+<p id="auth-message" aria-live="polite"></p>
+<p id="player-info" aria-live="polite"></p>
 </div>
 </section>
 
@@ -116,37 +176,42 @@ footer{text-align:center;padding:30px;background:#101a2d;color:#9eb2ce}
 <p>© 2026 NEXUS GAMING - Tous droits réservés</p>
 <p>La communauté gaming.</p>
 </footer>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
-  const SUPABASE_URL = "https://ajwwpnnzxxawpycrgacu.supabase.co";
+// CONNEXION A SUPABASE
+const SUPABASE_URL = "https://ajwwpnnzxxawpycrgacu.supabase.co";
 const SUPABASE_KEY = "sb_publishable_fH-iPES-JecJeSS0-cRlPQ_5FZFlVLf";
-  const supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-  );
-</script>
-<section id="auth" style="padding:30px;text-align:center;background:#101a35;color:white;">
-  <h2>Compte NEXUS GAMING</h2>
 
-  <input id="email" type="email" placeholder="Ton adresse e-mail">
-  <br><br>
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 
-  <input id="password" type="password" placeholder="Ton mot de passe">
-  <br><br>
+// AFFICHER LE PROFIL DU JOUEUR
+async function afficherProfil(user) {
+  const playerInfo = document.getElementById("player-info");
+  const usernameInput = document.getElementById("username");
 
-  <input id="username" type="text" placeholder="Ton pseudo">
-  <br><br>
+  const { data: profile, error } = await supabaseClient
+    .from("profiles")
+    .select("username")
+    .eq("id", user.id)
+    .maybeSingle();
 
-  <button onclick="inscription()">Créer mon compte</button>
-  <button onclick="connexion()">Se connecter</button>
+  const username =
+    (!error && profile && profile.username) ||
+    user.user_metadata?.username ||
+    usernameInput.value.trim() ||
+    "Joueur NEXUS";
 
-  <p id="auth-message"></p>
-<p id="player-info"></p>
-</section>
+  playerInfo.textContent = "Bienvenue sur NEXUS, " + username + " !";
+}
 
-<script>
+// INSCRIPTION
 async function inscription() {
-  const email = document.getElementById("email").value;
+  const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
   const username = document.getElementById("username").value.trim();
   const message = document.getElementById("auth-message");
@@ -156,76 +221,108 @@ async function inscription() {
     return;
   }
 
-  const { data, error } = await supabaseClient.auth.signUp({
-    email,
-    password,
-    options: {
-      data: { username: username }
-    }
-  });
-
-  if (error) {
-    message.textContent = error.message;
+  if (username.length < 3) {
+    message.textContent = "Ton pseudo doit contenir au moins 3 caractères.";
     return;
   }
 
-  message.textContent = data.session
-    ? "Compte créé et connecté !"
-    : "Compte créé ! Vérifie tes e-mails.";
+  message.textContent = "Création du compte en cours...";
+
+  try {
+    const { data, error } = await supabaseClient.auth.signUp({
+      email,
+      password,
+      options: {
+        data: {
+          username: username
+        }
+      }
+    });
+
+    if (error) {
+      message.textContent = error.message;
+      return;
+    }
+
+    if (data.session && data.user) {
+      message.textContent = "Compte créé avec succès !";
+      await afficherProfil(data.user);
+    } else {
+      message.textContent =
+        "Compte créé ! Vérifie tes e-mails pour confirmer ton inscription.";
+    }
+
+  } catch (error) {
+    message.textContent = "Erreur : " + error.message;
+  }
 }
+
+// CONNEXION
 async function connexion() {
-  const email = document.getElementById("email").value;
+  const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
+  const message = document.getElementById("auth-message");
+
+  if (!email || !password) {
+    message.textContent = "Remplis ton e-mail et ton mot de passe.";
+    return;
+  }
+
+  message.textContent = "Connexion en cours...";
+
+  try {
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) {
+      message.textContent = error.message;
+      return;
+    }
+
+    message.textContent = "Connexion réussie !";
+
+    if (data.user) {
+      await afficherProfil(data.user);
+    }
+
+  } catch (error) {
+    message.textContent = "Erreur : " + error.message;
+  }
+}
+
+// DECONNEXION
+async function deconnexion() {
   const message = document.getElementById("auth-message");
   const playerInfo = document.getElementById("player-info");
 
-  const { data, error } = await supabaseClient.auth.signInWithPassword({
-    email,
-    password
-  });
+  const { error } = await supabaseClient.auth.signOut();
 
   if (error) {
     message.textContent = error.message;
     return;
   }
 
-  const user = data.user;
-
-  const { data: profile, error: profileError } = await supabaseClient
-    .from("profiles")
-    .select("username")
-    .eq("id", user.id)
-    .maybeSingle();
-
-  if (profileError) {
-    message.textContent = "Impossible de charger ton profil.";
-    return;
-  }
-
-  const username = profile?.username ||
-    user.user_metadata?.username ||
-    "Joueur";
-
-  if (!profile) {
-    const { error: insertError } = await supabaseClient
-      .from("profiles")
-      .insert({ id: user.id, username });
-
-    if (insertError) {
-      message.textContent = insertError.message;
-      return;
-    }
-  }
-
-  message.textContent = "Connexion réussie !";
-  playerInfo.textContent = "Bienvenue sur NEXUS, " + username + " !";
+  message.textContent = "Déconnexion réussie !";
+  playerInfo.textContent = "";
 }
-  async function deconnexion() {
-  const { error } = await supabaseClient.auth.signOut();
 
-  document.getElementById("auth-message").textContent =
-    error ? error.message : "Déconnexion réussie !";
+// RESTAURER LA SESSION SI LE JOUEUR EST DEJA CONNECTE
+async function restaurerSession() {
+  const { data, error } = await supabaseClient.auth.getSession();
+
+  if (error) return;
+
+  if (data.session && data.session.user) {
+    await afficherProfil(data.session.user);
+    document.getElementById("auth-message").textContent =
+      "Tu es déjà connecté !";
+  }
 }
+
+restaurerSession();
 </script>
+
 </body>
 </html>
