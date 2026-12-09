@@ -147,34 +147,31 @@ const SUPABASE_KEY = "sb_publishable_fH-iPES-JecJeSS0-cRlPQ_5FZFlVLf";
 async function inscription() {
   const email = document.getElementById("email").value;
   const password = document.getElementById("password").value;
-  const username = document.getElementById("username").value;
+  const username = document.getElementById("username").value.trim();
+  const message = document.getElementById("auth-message");
 
   if (!email || !password || !username) {
-    document.getElementById("auth-message").textContent = "Remplis tous les champs.";
+    message.textContent = "Remplis tous les champs.";
     return;
   }
 
   const { data, error } = await supabaseClient.auth.signUp({
     email,
-    password
+    password,
+    options: {
+      data: { username: username }
+    }
   });
 
   if (error) {
-    document.getElementById("auth-message").textContent = error.message;
+    message.textContent = error.message;
     return;
   }
 
-  const { error: profileError } = await supabaseClient
-    .from("profiles")
-    .insert({
-      id: data.user.id,
-      username: username
-    });
-
-  document.getElementById("auth-message").textContent =
-    profileError ? profileError.message : "Compte créé ! Vérifie tes e-mails.";
+  message.textContent = data.session
+    ? "Compte créé et connecté !"
+    : "Compte créé ! Vérifie tes e-mails.";
 }
-
 async function connexion() {
   const email = document.getElementById("email").value;
   const password = document.getElementById("password").value;
