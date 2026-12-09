@@ -121,121 +121,184 @@ footer{text-align:center;padding:30px;background:#101a2d;color:#9eb2ce}
 </div>
 
 
+
 <section id="jeux">
-<h2>🎮 Nos 15 jeux populaires</h2>
+
+<h2>🎮 JOUER SUR NEXUS</h2>
 <p style="color:#bdcce0;margin-bottom:25px">
-Découvre les jeux gratuits de la communauté NEXUS.
+Découvre nos jeux, joue et progresse dans l'univers NEXUS.
 </p>
 
-<div class="grid">
+<!-- JEU A LA UNE -->
+<div class="card" style="margin-bottom:30px;text-align:center">
+  <div class="emoji">⚡</div>
+  <h3>NEXUS REFLEX</h3>
+  <p>Teste tes réflexes ! Combien de fois peux-tu appuyer en 20 secondes ?</p>
+  <button type="button" onclick="ouvrirNexusReflex()"
+    style="background:#087cf0;color:white;border:0;padding:13px 22px;border-radius:8px;margin-top:15px;cursor:pointer;font-weight:bold">
+    🎮 JOUER MAINTENANT
+  </button>
 
-<div class="card">
+  <div id="nexus-reflex-panel" hidden
+    style="margin-top:22px;padding:20px;background:#080d18;border-radius:12px">
+
+    <h3>⚡ NEXUS REFLEX</h3>
+    <p style="margin:15px 0">
+      Score : <strong id="nexus-reflex-score">0</strong>
+      &nbsp; | &nbsp;
+      Temps : <strong id="nexus-reflex-time">20</strong> s
+    </p>
+
+    <button type="button" onclick="demarrerNexusReflex()"
+      style="background:#087cf0;color:white;border:0;padding:12px 20px;border-radius:8px;cursor:pointer">
+      COMMENCER
+    </button>
+
+    <br><br>
+
+    <button type="button" id="nexus-reflex-target"
+      onclick="taperNexusReflex()" disabled
+      style="background:#168cff;color:white;border:0;border-radius:50%;width:145px;height:145px;font-size:19px;font-weight:bold;cursor:pointer">
+      TOUCHE ICI !
+    </button>
+
+    <p id="nexus-reflex-message" aria-live="polite" style="margin-top:15px">
+      Appuie sur commencer pour jouer.
+    </p>
+  </div>
+</div>
+
+<!-- RECHERCHE -->
+<h2>🔎 Explorer les jeux</h2>
+
+<input
+  id="nexus-game-search"
+  type="search"
+  placeholder="Rechercher un jeu..."
+  oninput="filtrerJeuxNexus()"
+  style="padding:14px;width:100%;margin-bottom:25px;border-radius:8px;border:1px solid #294c75;font-size:16px"
+>
+
+<!-- CATALOGUE -->
+<div class="grid" id="nexus-jeux-catalogue">
+
+<div class="card nexus-game-card" data-search="ea sports fc mobile football sport">
 <div class="emoji">⚽</div>
 <h3>EA SPORTS FC MOBILE</h3>
 <p>Construis ton équipe et joue au football sur mobile.</p>
-<div class="tag">GRATUIT · ANDROID · IOS</div>
+<div class="tag">FOOTBALL</div>
 </div>
 
-<div class="card">
+<div class="card nexus-game-card" data-search="fortnite battle royale action">
 <div class="emoji">🪂</div>
 <h3>FORTNITE</h3>
 <p>Affronte les autres joueurs dans le Battle Royale.</p>
-<div class="tag">GRATUIT · PC · CONSOLES · MOBILE</div>
+<div class="tag">ACTION</div>
 </div>
 
-<div class="card">
+<div class="card nexus-game-card" data-search="roblox aventure création">
 <div class="emoji">🌍</div>
 <h3>ROBLOX</h3>
-<p>Découvre des milliers d'expériences créées par la communauté.</p>
-<div class="tag">GRATUIT · PC · CONSOLES · MOBILE</div>
+<p>Découvre des milliers d'expériences.</p>
+<div class="tag">AVENTURE</div>
 </div>
 
-<div class="card">
+<div class="card nexus-game-card" data-search="efootball football sport">
 <div class="emoji">⚽</div>
 <h3>eFOOTBALL</h3>
-<p>Crée ton équipe et dispute des matchs de football.</p>
-<div class="tag">GRATUIT · PC · PS · XBOX · MOBILE</div>
+<p>Crée ton équipe et dispute des matchs.</p>
+<div class="tag">FOOTBALL</div>
 </div>
 
-<div class="card">
+<div class="card nexus-game-card" data-search="brawlhalla combat action">
 <div class="emoji">⚔️</div>
 <h3>BRAWLHALLA</h3>
-<p>Affronte tes adversaires dans des combats de plateforme.</p>
-<div class="tag">GRATUIT · PC · PS · XBOX · MOBILE</div>
+<p>Affronte tes adversaires dans des combats.</p>
+<div class="tag">COMBAT</div>
 </div>
 
-<div class="card">
+<div class="card nexus-game-card" data-search="rocket league voiture course sport">
 <div class="emoji">🚗</div>
 <h3>ROCKET LEAGUE</h3>
-<p>Du football avec des voitures dans des arènes.</p>
-<div class="tag">GRATUIT · PC · PS · XBOX · SWITCH</div>
+<p>Du football avec des voitures.</p>
+<div class="tag">COURSE · SPORT</div>
 </div>
 
-<div class="card">
+<div class="card nexus-game-card" data-search="fall guys parcours arcade">
 <div class="emoji">🏃</div>
 <h3>FALL GUYS</h3>
-<p>Participe à des parcours et défis amusants.</p>
-<div class="tag">GRATUIT · PC · PS · XBOX · SWITCH</div>
+<p>Participe à des parcours amusants.</p>
+<div class="tag">ARCADE</div>
 </div>
 
-<div class="card">
+<div class="card nexus-game-card" data-search="stumble guys parcours arcade">
 <div class="emoji">🏁</div>
 <h3>STUMBLE GUYS</h3>
-<p>Termine les parcours avant les autres joueurs.</p>
-<div class="tag">GRATUIT · PC · PS · XBOX · MOBILE</div>
+<p>Termine les parcours avant les autres.</p>
+<div class="tag">ARCADE</div>
 </div>
 
-<div class="card">
+<div class="card nexus-game-card" data-search="asphalt legends voiture course">
 <div class="emoji">🏎️</div>
 <h3>ASPHALT LEGENDS</h3>
 <p>Participe à des courses automobiles.</p>
-<div class="tag">GRATUIT · PC · PS · XBOX · MOBILE</div>
+<div class="tag">COURSE</div>
 </div>
 
-<div class="card">
+<div class="card nexus-game-card" data-search="warframe science fiction action">
 <div class="emoji">🚀</div>
 <h3>WARFRAME</h3>
-<p>Explore un univers de science-fiction et développe ton personnage.</p>
-<div class="tag">GRATUIT · PC · PS · XBOX · SWITCH</div>
+<p>Explore un univers de science-fiction.</p>
+<div class="tag">ACTION</div>
 </div>
 
-<div class="card">
+<div class="card nexus-game-card" data-search="genshin impact aventure exploration">
 <div class="emoji">🌟</div>
 <h3>GENSHIN IMPACT</h3>
-<p>Explore un immense univers et découvre de nouvelles aventures.</p>
-<div class="tag">GRATUIT · PC · PS5 · XBOX · MOBILE</div>
+<p>Explore un immense univers fantastique.</p>
+<div class="tag">AVENTURE</div>
 </div>
 
-<div class="card">
+<div class="card nexus-game-card" data-search="overwatch action équipe">
 <div class="emoji">🎯</div>
 <h3>OVERWATCH 2</h3>
 <p>Participe à des combats en équipe.</p>
-<div class="tag">GRATUIT · PC · PS · XBOX · SWITCH</div>
+<div class="tag">ACTION</div>
 </div>
 
-<div class="card">
+<div class="card nexus-game-card" data-search="valorant tactique tir">
 <div class="emoji">💥</div>
 <h3>VALORANT</h3>
 <p>Affronte d'autres équipes dans des parties tactiques.</p>
-<div class="tag">GRATUIT · PC · PS5 · XBOX SERIES</div>
+<div class="tag">TACTIQUE</div>
 </div>
 
-<div class="card">
+<div class="card nexus-game-card" data-search="marvel rivals super héros action">
 <div class="emoji">🦸</div>
 <h3>MARVEL RIVALS</h3>
-<p>Compose ton équipe de héros et dispute des combats.</p>
-<div class="tag">GRATUIT · PC · PS5 · XBOX SERIES</div>
+<p>Compose ton équipe de héros.</p>
+<div class="tag">ACTION</div>
 </div>
 
-<div class="card">
+<div class="card nexus-game-card" data-search="pubg battlegrounds battle royale">
 <div class="emoji">🎮</div>
 <h3>PUBG: BATTLEGROUNDS</h3>
 <p>Participe à des parties Battle Royale.</p>
-<div class="tag">GRATUIT · PC · PS · XBOX</div>
+<div class="tag">BATTLE ROYALE</div>
 </div>
 
 </div>
+
+<p id="nexus-no-games" hidden style="margin-top:20px;color:#bdcce0">
+Aucun jeu trouvé.
+</p>
+
+<p style="color:#91a9c5;font-size:12px;margin-top:20px">
+Le catalogue présente des jeux externes. Leur lancement se fait sur leur plateforme officielle. Les jeux jouables directement sur NEXUS seront identifiés séparément.
+</p>
+
 </section>
+  
   
 
 <section id="tournois">
@@ -517,6 +580,78 @@ async function restaurerSession() {
     document.getElementById("auth-message").textContent =
       "Tu es déjà connecté !";
   }
+}
+
+// MINI-JEU NEXUS REFLEX
+let nexusReflexTimer = null;
+let nexusReflexSeconds = 20;
+let nexusReflexScore = 0;
+
+function ouvrirNexusReflex() {
+  const panel = document.getElementById("nexus-reflex-panel");
+  panel.hidden = false;
+  panel.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function demarrerNexusReflex() {
+  clearInterval(nexusReflexTimer);
+
+  nexusReflexSeconds = 20;
+  nexusReflexScore = 0;
+
+  const target = document.getElementById("nexus-reflex-target");
+  const message = document.getElementById("nexus-reflex-message");
+
+  target.disabled = false;
+  message.textContent = "C'est parti ! Tape le bouton le plus vite possible !";
+
+  document.getElementById("nexus-reflex-score").textContent = 0;
+  document.getElementById("nexus-reflex-time").textContent = 20;
+
+  nexusReflexTimer = setInterval(() => {
+    nexusReflexSeconds--;
+
+    document.getElementById("nexus-reflex-time").textContent =
+      nexusReflexSeconds;
+
+    if (nexusReflexSeconds <= 0) {
+      clearInterval(nexusReflexTimer);
+      target.disabled = true;
+
+      message.textContent =
+        "Terminé ! Ton score est de " + nexusReflexScore + " touches.";
+    }
+  }, 1000);
+}
+
+function taperNexusReflex() {
+  if (nexusReflexSeconds <= 0) return;
+
+  nexusReflexScore++;
+
+  document.getElementById("nexus-reflex-score").textContent =
+    nexusReflexScore;
+}
+
+// RECHERCHE DES JEUX
+function filtrerJeuxNexus() {
+  const query = document.getElementById("nexus-game-search")
+    .value.toLowerCase().trim();
+
+  const cards = document.querySelectorAll(
+    "#nexus-jeux-catalogue .nexus-game-card"
+  );
+
+  let visible = 0;
+
+  cards.forEach(card => {
+    const matches = card.dataset.search.includes(query);
+    card.hidden = !matches;
+
+    if (matches) visible++;
+  });
+
+  document.getElementById("nexus-no-games").hidden = visible !== 0;
 }
 
 restaurerSession();
