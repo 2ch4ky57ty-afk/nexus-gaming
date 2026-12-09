@@ -1,443 +1,262 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d18">
 <title>NEXUS GAMING</title>
-
 <style>
+:root{--bg:#080d18;--panel:#111d32;--panel2:#0b172b;--line:#1d3d66;--blue:#168cff;--blue2:#087cf0;--muted:#bdcce0;--soft:#91a9c5;--green:#51d49a}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#080d18;color:white;font-family:Arial,sans-serif}
-header{background:#101a2d;padding:22px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;border-bottom:1px solid #153d70}
-.logo{font-size:27px;font-weight:bold;color:#168cff}
-nav{display:flex;gap:18px;flex-wrap:wrap}
-nav a{color:white;text-decoration:none}
-nav a:hover{color:#168cff}
-.hero{text-align:center;padding:100px 20px;background:linear-gradient(135deg,#07152d,#102c55,#080d18)}
-.hero h1{font-size:clamp(32px,6vw,55px);margin-bottom:20px}
-.hero span{color:#168cff}
-.hero p{color:#c3d5ec;font-size:18px;margin-bottom:30px}
-.btn{display:inline-block;background:#087cf0;color:white;padding:14px 25px;border-radius:8px;text-decoration:none;font-weight:bold}
-section{padding:60px 7%}
-h2{font-size:30px;margin-bottom:25px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
-.card{background:#111d32;border:1px solid #1d3d66;border-radius:12px;padding:25px;transition:.3s}
-.card:hover{transform:translateY(-5px);border-color:#168cff}
-.emoji{font-size:40px;margin-bottom:15px}
-.card h3{color:#42a5ff;margin-bottom:12px}
-.card p{color:#bdcce0;line-height:1.5}
-.tag{color:#168cff;font-size:13px;margin-top:12px}
-
-.account-box{max-width:520px;margin:auto;text-align:center}
-.account-box input{
-  padding:13px;
-  width:100%;
-  margin:10px 0;
-  border-radius:6px;
-  border:1px solid #294c75;
-  font-size:15px;
-}
-.account-box button{
-  background:#087cf0;
-  color:white;
-  border:0;
-  border-radius:6px;
-  padding:12px 16px;
-  margin:5px 2px;
-  cursor:pointer;
-  font-weight:bold;
-}
-.account-box button:hover{background:#0064ca}
-#auth-message{margin-top:15px;color:#c3d5ec}
-#player-info{margin-top:12px;color:#42a5ff;font-size:20px;font-weight:bold}
-
-#xp-panel{
-  margin-top:25px;
-  text-align:left;
-  background:#0b172b;
-  border:1px solid #254a78;
-  border-radius:10px;
-  padding:18px;
-}
-.xp-top{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  margin-bottom:13px;
-}
-#level-label{color:#42a5ff;font-size:18px}
-#xp-label{color:#fff;font-weight:bold}
-.xp-track{
-  height:14px;
-  width:100%;
-  background:#263750;
-  border-radius:20px;
-  overflow:hidden;
-}
-#xp-fill{
-  height:100%;
-  width:0%;
-  background:linear-gradient(90deg,#087cf0,#42a5ff);
-  border-radius:20px;
-  transition:width .5s ease;
-}
-#xp-next{
-  color:#bdcce0;
-  font-size:13px;
-  margin-top:10px;
-}
-
-footer{text-align:center;padding:30px;background:#101a2d;color:#9eb2ce}
-
-@media(max-width:600px){
- header{flex-direction:column}
- nav{justify-content:center}
- .hero{padding:70px 15px}
-}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{background:var(--bg);color:#fff;font-family:Arial,sans-serif;line-height:1.5}
+header{position:sticky;top:0;z-index:10;background:rgba(16,26,45,.96);backdrop-filter:blur(12px);padding:16px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;border-bottom:1px solid #153d70}
+.logo{font-size:26px;font-weight:900;letter-spacing:.5px;color:var(--blue)}
+nav{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+nav a{color:white;text-decoration:none;font-size:14px;padding:7px 2px}
+nav a:hover{color:var(--blue)}
+.hero{text-align:center;padding:90px 20px 82px;background:radial-gradient(ellipse at 50% 0%,#17477d 0%,#102c55 32%,#080d18 78%)}
+.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.1;margin-bottom:18px}
+.hero h1 span{color:var(--blue)}
+.hero p{color:#c3d5ec;font-size:18px;margin:0 auto 28px;max-width:620px}
+.btn,.action-btn{display:inline-block;background:var(--blue2);color:white;padding:13px 22px;border:0;border-radius:9px;text-decoration:none;font-weight:bold;cursor:pointer}
+.btn:hover,.action-btn:hover{background:#0064ca}
+section{padding:54px 6%;max-width:1500px;margin:0 auto}
+h2{font-size:clamp(24px,4vw,32px);margin-bottom:20px}
+.section-intro{color:var(--muted);margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.card{background:linear-gradient(145deg,#13223a,#101b2e);border:1px solid var(--line);border-radius:14px;padding:22px;transition:transform .2s,border-color .2s;min-width:0}
+.card:hover{transform:translateY(-3px);border-color:var(--blue)}
+.card h3{color:#42a5ff;margin-bottom:9px}
+.card p{color:var(--muted);line-height:1.55}
+.emoji{font-size:36px;margin-bottom:12px}
+.tag{display:inline-block;color:#69b5ff;font-size:12px;font-weight:bold;margin-top:12px;letter-spacing:.4px}
+.search-input,.account-box input,.profile-editor select{padding:13px;width:100%;border-radius:8px;border:1px solid #294c75;background:#f8fbff;color:#152033;font-size:15px}
+.search-input{margin:0 0 22px}
+.account-box{max-width:540px;margin:auto;text-align:center}
+.account-box input{margin:9px 0}
+.account-box button,.small-button{background:var(--blue2);color:white;border:0;border-radius:8px;padding:11px 15px;margin:5px 3px;cursor:pointer;font-weight:bold}
+.account-box button:hover,.small-button:hover{background:#0064ca}
+#auth-message{margin-top:13px;color:var(--muted);overflow-wrap:anywhere}
+#player-info{margin-top:10px;color:#42a5ff;font-size:19px;font-weight:bold}
+#xp-panel{margin-top:20px;text-align:left;background:var(--panel2);border:1px solid #254a78;border-radius:11px;padding:17px}
+.xp-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+#level-label{color:#42a5ff;font-size:18px}#xp-label{font-weight:bold}
+.xp-track{height:13px;width:100%;background:#263750;border-radius:20px;overflow:hidden}
+#xp-fill{height:100%;width:0;background:linear-gradient(90deg,#087cf0,#42a5ff);border-radius:20px;transition:width .4s}
+#xp-next{color:var(--muted);font-size:13px;margin-top:9px}
+#nexus-reflex-panel{margin-top:18px;padding:20px;background:#080d18;border:1px solid #254a78;border-radius:12px}
+#nexus-reflex-target{background:#168cff;color:#fff;border:0;border-radius:50%;width:145px;height:145px;font-size:17px;font-weight:bold;cursor:pointer;touch-action:manipulation}
+#nexus-reflex-target:disabled{opacity:.55;cursor:not-allowed}
+#nexus-reflex-message{margin-top:12px;color:var(--muted)}
+.leaderboard-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 5px;border-bottom:1px solid #25405f;flex-wrap:wrap}
+.leaderboard-row:last-child{border-bottom:0}
+.leaderboard-stats{color:#42a5ff;font-weight:bold}
+.profile-card{max-width:780px;margin:auto}
+.profile-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.profile-avatar{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#087cf0,#17477d);font-size:36px;border:2px solid #42a5ff;flex:0 0 auto}
+.profile-name{font-size:23px;font-weight:bold;color:#fff}
+.profile-subtitle{color:var(--soft);font-size:13px}
+.profile-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:18px 0}
+.stat-box{background:#0b172b;border:1px solid #254a78;border-radius:10px;padding:15px}
+.stat-value{font-size:23px;font-weight:bold;color:#42a5ff}
+.stat-label{font-size:12px;color:var(--soft)}
+.badge-list{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.player-badge{background:#172d4a;border:1px solid #2c5685;border-radius:30px;padding:7px 12px;color:#cfe6ff;font-size:12px}
+.profile-editor{margin-top:22px;padding-top:20px;border-top:1px solid #25405f;text-align:left}
+.profile-editor label{display:block;color:var(--muted);font-size:13px;margin:10px 0 5px}
+.profile-editor select{max-width:100%}
+.hidden{display:none!important}
+.empty-state{color:var(--muted);padding:12px 0}
+footer{text-align:center;padding:28px 15px;background:#101a2d;color:#9eb2ce;margin-top:25px}
+footer p+p{margin-top:5px}
+@media(max-width:720px){header{position:static;justify-content:center;text-align:center}nav{justify-content:center;gap:9px}.hero{padding:65px 16px}section{padding:42px 18px}.grid{grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px}.card{padding:17px}.logo{font-size:24px}}
+@media(max-width:380px){.grid{grid-template-columns:1fr}nav a{font-size:13px}}
 </style>
 </head>
-
 <body>
-
 <header>
-<div class="logo">NEXUS GAMING</div>
-<nav>
-<a href="#accueil">Accueil</a>
-<a href="#jeux">Jeux</a>
-<a href="#tournois">Tournois</a>
-<a href="#boutique">Boutique</a>
-<a href="#communaute">Communauté</a>
-<a href="#actualites">Actualités</a>
-<a href="#compte">Mon compte</a>
-  <a href="#classement">Classement</a>
-</nav>
+  <div class="logo">NEXUS GAMING</div>
+  <nav aria-label="Navigation principale">
+    <a href="#accueil">Accueil</a>
+    <a href="#jeux">Jouer</a>
+    <a href="#classement">Classement</a>
+    <a href="#tournois">Tournois</a>
+    <a href="#boutique">Boutique</a>
+    <a href="#communaute">Communauté</a>
+    <a href="#profil">Mon profil</a>
+    <a href="#compte">Mon compte</a>
+  </nav>
 </header>
 
+<main>
 <div class="hero" id="accueil">
-<h1>BIENVENUE SUR <span>NEXUS GAMING</span></h1>
-<p>Ton univers gaming commence ici.</p>
-<a class="btn" href="#jeux">Découvrir les jeux</a>
+  <h1>BIENVENUE SUR <span>NEXUS GAMING</span></h1>
+  <p>Joue, progresse, relève des défis et retrouve ta communauté gaming.</p>
+  <a class="btn" href="#jeux">Découvrir les jeux</a>
 </div>
-
-
 
 <section id="jeux">
+  <h2>🎮 JOUER SUR NEXUS</h2>
+  <p class="section-intro">Découvre notre premier mini-jeu jouable directement ici et explore le catalogue gaming.</p>
 
-<h2>🎮 JOUER SUR NEXUS</h2>
-<p style="color:#bdcce0;margin-bottom:25px">
-Découvre nos jeux, joue et progresse dans l'univers NEXUS.
-</p>
-
-<!-- JEU A LA UNE -->
-<div class="card" style="margin-bottom:30px;text-align:center">
-  <div class="emoji">⚡</div>
-  <h3>NEXUS REFLEX</h3>
-  <p>Teste tes réflexes ! Combien de fois peux-tu appuyer en 20 secondes ?</p>
-  <button type="button" onclick="ouvrirNexusReflex()"
-    style="background:#087cf0;color:white;border:0;padding:13px 22px;border-radius:8px;margin-top:15px;cursor:pointer;font-weight:bold">
-    🎮 JOUER MAINTENANT
-  </button>
-
-  <div id="nexus-reflex-panel" hidden
-    style="margin-top:22px;padding:20px;background:#080d18;border-radius:12px">
-
-    <h3>⚡ NEXUS REFLEX</h3>
-    <p style="margin:15px 0">
-      Score : <strong id="nexus-reflex-score">0</strong>
-      &nbsp; | &nbsp;
-      Temps : <strong id="nexus-reflex-time">20</strong> s
-    </p>
-
-    <button type="button" onclick="demarrerNexusReflex()"
-      style="background:#087cf0;color:white;border:0;padding:12px 20px;border-radius:8px;cursor:pointer">
-      COMMENCER
-    </button>
-
-    <br><br>
-
-    <button type="button" id="nexus-reflex-target"
-      onclick="taperNexusReflex()" disabled
-      style="background:#168cff;color:white;border:0;border-radius:50%;width:145px;height:145px;font-size:19px;font-weight:bold;cursor:pointer">
-      TOUCHE ICI !
-    </button>
-
-    <p id="nexus-reflex-message" aria-live="polite" style="margin-top:15px">
-      Appuie sur commencer pour jouer.
-    </p>
+  <div class="card" style="margin-bottom:28px;text-align:center">
+    <div class="emoji">⚡</div>
+    <h3>NEXUS REFLEX</h3>
+    <p>Teste tes réflexes : combien de fois peux-tu appuyer en 20 secondes ? Jouable à la souris ou au toucher.</p>
+    <button class="action-btn" type="button" onclick="ouvrirNexusReflex()" style="margin-top:15px">🎮 JOUER MAINTENANT</button>
+    <div id="nexus-reflex-panel" class="hidden">
+      <h3>⚡ NEXUS REFLEX</h3>
+      <p style="margin:12px 0">Score : <strong id="nexus-reflex-score">0</strong> &nbsp;|&nbsp; Temps : <strong id="nexus-reflex-time">20</strong> s</p>
+      <button class="action-btn" type="button" onclick="demarrerNexusReflex()">COMMENCER</button>
+      <div style="margin-top:18px"><button type="button" id="nexus-reflex-target" onclick="taperNexusReflex()" disabled>TOUCHE ICI !</button></div>
+      <p id="nexus-reflex-message" aria-live="polite">Appuie sur commencer pour jouer.</p>
+    </div>
   </div>
-</div>
 
-<!-- RECHERCHE -->
-<h2>🔎 Explorer les jeux</h2>
-
-<input
-  id="nexus-game-search"
-  type="search"
-  placeholder="Rechercher un jeu..."
-  oninput="filtrerJeuxNexus()"
-  style="padding:14px;width:100%;margin-bottom:25px;border-radius:8px;border:1px solid #294c75;font-size:16px"
->
-
-<!-- CATALOGUE -->
-<div class="grid" id="nexus-jeux-catalogue">
-
-<div class="card nexus-game-card" data-search="ea sports fc mobile football sport">
-<div class="emoji">⚽</div>
-<h3>EA SPORTS FC MOBILE</h3>
-<p>Construis ton équipe et joue au football sur mobile.</p>
-<div class="tag">FOOTBALL</div>
-</div>
-
-<div class="card nexus-game-card" data-search="fortnite battle royale action">
-<div class="emoji">🪂</div>
-<h3>FORTNITE</h3>
-<p>Affronte les autres joueurs dans le Battle Royale.</p>
-<div class="tag">ACTION</div>
-</div>
-
-<div class="card nexus-game-card" data-search="roblox aventure création">
-<div class="emoji">🌍</div>
-<h3>ROBLOX</h3>
-<p>Découvre des milliers d'expériences.</p>
-<div class="tag">AVENTURE</div>
-</div>
-
-<div class="card nexus-game-card" data-search="efootball football sport">
-<div class="emoji">⚽</div>
-<h3>eFOOTBALL</h3>
-<p>Crée ton équipe et dispute des matchs.</p>
-<div class="tag">FOOTBALL</div>
-</div>
-
-<div class="card nexus-game-card" data-search="brawlhalla combat action">
-<div class="emoji">⚔️</div>
-<h3>BRAWLHALLA</h3>
-<p>Affronte tes adversaires dans des combats.</p>
-<div class="tag">COMBAT</div>
-</div>
-
-<div class="card nexus-game-card" data-search="rocket league voiture course sport">
-<div class="emoji">🚗</div>
-<h3>ROCKET LEAGUE</h3>
-<p>Du football avec des voitures.</p>
-<div class="tag">COURSE · SPORT</div>
-</div>
-
-<div class="card nexus-game-card" data-search="fall guys parcours arcade">
-<div class="emoji">🏃</div>
-<h3>FALL GUYS</h3>
-<p>Participe à des parcours amusants.</p>
-<div class="tag">ARCADE</div>
-</div>
-
-<div class="card nexus-game-card" data-search="stumble guys parcours arcade">
-<div class="emoji">🏁</div>
-<h3>STUMBLE GUYS</h3>
-<p>Termine les parcours avant les autres.</p>
-<div class="tag">ARCADE</div>
-</div>
-
-<div class="card nexus-game-card" data-search="asphalt legends voiture course">
-<div class="emoji">🏎️</div>
-<h3>ASPHALT LEGENDS</h3>
-<p>Participe à des courses automobiles.</p>
-<div class="tag">COURSE</div>
-</div>
-
-<div class="card nexus-game-card" data-search="warframe science fiction action">
-<div class="emoji">🚀</div>
-<h3>WARFRAME</h3>
-<p>Explore un univers de science-fiction.</p>
-<div class="tag">ACTION</div>
-</div>
-
-<div class="card nexus-game-card" data-search="genshin impact aventure exploration">
-<div class="emoji">🌟</div>
-<h3>GENSHIN IMPACT</h3>
-<p>Explore un immense univers fantastique.</p>
-<div class="tag">AVENTURE</div>
-</div>
-
-<div class="card nexus-game-card" data-search="overwatch action équipe">
-<div class="emoji">🎯</div>
-<h3>OVERWATCH 2</h3>
-<p>Participe à des combats en équipe.</p>
-<div class="tag">ACTION</div>
-</div>
-
-<div class="card nexus-game-card" data-search="valorant tactique tir">
-<div class="emoji">💥</div>
-<h3>VALORANT</h3>
-<p>Affronte d'autres équipes dans des parties tactiques.</p>
-<div class="tag">TACTIQUE</div>
-</div>
-
-<div class="card nexus-game-card" data-search="marvel rivals super héros action">
-<div class="emoji">🦸</div>
-<h3>MARVEL RIVALS</h3>
-<p>Compose ton équipe de héros.</p>
-<div class="tag">ACTION</div>
-</div>
-
-<div class="card nexus-game-card" data-search="pubg battlegrounds battle royale">
-<div class="emoji">🎮</div>
-<h3>PUBG: BATTLEGROUNDS</h3>
-<p>Participe à des parties Battle Royale.</p>
-<div class="tag">BATTLE ROYALE</div>
-</div>
-
-</div>
-
-<p id="nexus-no-games" hidden style="margin-top:20px;color:#bdcce0">
-Aucun jeu trouvé.
-</p>
-
-<p style="color:#91a9c5;font-size:12px;margin-top:20px">
-Le catalogue présente des jeux externes. Leur lancement se fait sur leur plateforme officielle. Les jeux jouables directement sur NEXUS seront identifiés séparément.
-</p>
-
+  <h2>🔎 Explorer les jeux</h2>
+  <input class="search-input" id="nexus-game-search" type="search" placeholder="Rechercher un jeu..." oninput="filtrerJeuxNexus()" aria-label="Rechercher un jeu">
+  <div class="grid" id="nexus-jeux-catalogue">
+    <article class="card nexus-game-card" data-search="ea sports fc mobile football sport"><div class="emoji">⚽</div><h3>EA SPORTS FC MOBILE</h3><p>Construis ton équipe et joue au football sur mobile.</p><span class="tag">FOOTBALL · MOBILE</span></article>
+    <article class="card nexus-game-card" data-search="fortnite battle royale action"><div class="emoji">🪂</div><h3>FORTNITE</h3><p>Affronte les autres joueurs dans le Battle Royale.</p><span class="tag">ACTION</span></article>
+    <article class="card nexus-game-card" data-search="roblox aventure création"><div class="emoji">🌍</div><h3>ROBLOX</h3><p>Découvre des milliers d'expériences créées par la communauté.</p><span class="tag">AVENTURE · CRÉATION</span></article>
+    <article class="card nexus-game-card" data-search="efootball football sport"><div class="emoji">⚽</div><h3>eFOOTBALL</h3><p>Crée ton équipe et dispute des matchs de football.</p><span class="tag">FOOTBALL</span></article>
+    <article class="card nexus-game-card" data-search="brawlhalla combat action"><div class="emoji">⚔️</div><h3>BRAWLHALLA</h3><p>Affronte tes adversaires dans des combats de plateforme.</p><span class="tag">COMBAT</span></article>
+    <article class="card nexus-game-card" data-search="rocket league voiture course sport"><div class="emoji">🚗</div><h3>ROCKET LEAGUE</h3><p>Du football avec des voitures dans des arènes.</p><span class="tag">COURSE · SPORT</span></article>
+    <article class="card nexus-game-card" data-search="fall guys parcours arcade"><div class="emoji">🏃</div><h3>FALL GUYS</h3><p>Participe à des parcours et défis amusants.</p><span class="tag">ARCADE</span></article>
+    <article class="card nexus-game-card" data-search="stumble guys parcours arcade"><div class="emoji">🏁</div><h3>STUMBLE GUYS</h3><p>Termine les parcours avant les autres joueurs.</p><span class="tag">ARCADE</span></article>
+    <article class="card nexus-game-card" data-search="asphalt legends voiture course"><div class="emoji">🏎️</div><h3>ASPHALT LEGENDS</h3><p>Participe à des courses automobiles.</p><span class="tag">COURSE</span></article>
+    <article class="card nexus-game-card" data-search="warframe science fiction action"><div class="emoji">🚀</div><h3>WARFRAME</h3><p>Explore un univers de science-fiction.</p><span class="tag">ACTION</span></article>
+    <article class="card nexus-game-card" data-search="genshin impact aventure exploration"><div class="emoji">🌟</div><h3>GENSHIN IMPACT</h3><p>Explore un immense univers fantastique.</p><span class="tag">AVENTURE</span></article>
+    <article class="card nexus-game-card" data-search="overwatch 2 action équipe"><div class="emoji">🎯</div><h3>OVERWATCH 2</h3><p>Participe à des combats en équipe.</p><span class="tag">ACTION</span></article>
+    <article class="card nexus-game-card" data-search="valorant tactique tir"><div class="emoji">💥</div><h3>VALORANT</h3><p>Affronte d'autres équipes dans des parties tactiques.</p><span class="tag">TACTIQUE</span></article>
+    <article class="card nexus-game-card" data-search="marvel rivals super héros action"><div class="emoji">🦸</div><h3>MARVEL RIVALS</h3><p>Compose ton équipe de héros et dispute des combats.</p><span class="tag">ACTION</span></article>
+    <article class="card nexus-game-card" data-search="pubg battlegrounds battle royale"><div class="emoji">🎮</div><h3>PUBG: BATTLEGROUNDS</h3><p>Participe à des parties Battle Royale.</p><span class="tag">BATTLE ROYALE</span></article>
+  </div>
+  <p id="nexus-no-games" class="empty-state hidden">Aucun jeu trouvé.</p>
+  <p class="section-intro" style="font-size:12px;margin-top:18px">Les jeux du catalogue sont des jeux externes : leur lancement se fait sur leur plateforme officielle. NEXUS REFLEX est le premier jeu jouable directement sur notre site.</p>
 </section>
-  
-  
+
 <section id="classement">
   <h2>🏆 Classement NEXUS</h2>
-  <p style="color:#bdcce0;margin-bottom:25px">
-    Les meilleurs joueurs de NEXUS GAMING !
-  </p>
-
-  <div class="card" style="max-width:800px;margin:auto">
-    <div id="nexus-leaderboard">
-      Chargement du classement...
-    </div>
-
-    <button onclick="chargerClassement()">
-      Actualiser le classement
-    </button>
+  <p class="section-intro">Les joueurs sont classés selon leurs XP. Le niveau est affiché à côté de chaque pseudo.</p>
+  <div class="card" style="max-width:850px;margin:auto">
+    <div id="nexus-leaderboard" aria-live="polite">Chargement du classement...</div>
+    <button class="small-button" type="button" onclick="chargerClassement()">Actualiser le classement</button>
   </div>
 </section>
-  
+
 <section id="tournois">
-<h2>🏆 Tournois</h2>
-<div class="grid">
-<div class="card">
-<div class="emoji">🥇</div>
-<h3>Tournois NEXUS</h3>
-<p>Des compétitions gratuites organisées par NEXUS GAMING.</p>
-<div class="tag">BIENTÔT DISPONIBLE</div>
-</div>
-<div class="card">
-<div class="emoji">🎯</div>
-<h3>Créer un tournoi</h3>
-<p>Organise tes propres compétitions avec tes amis.</p>
-<div class="tag">BIENTÔT DISPONIBLE</div>
-</div>
-</div>
+  <h2>🏆 Tournois</h2>
+  <div class="grid">
+    <div class="card"><div class="emoji">🥇</div><h3>Tournois NEXUS</h3><p>Des compétitions gratuites organisées par NEXUS GAMING.</p><span class="tag">BIENTÔT DISPONIBLE</span></div>
+    <div class="card"><div class="emoji">🎯</div><h3>Créer un tournoi</h3><p>Organise tes propres compétitions avec tes amis.</p><span class="tag">BIENTÔT DISPONIBLE</span></div>
+  </div>
 </section>
 
 <section id="boutique">
-<h2>🛒 Boutique</h2>
-<div class="grid">
-<div class="card"><div class="emoji">🎮</div><h3>Jeux vidéo</h3><p>Découvre notre future sélection de jeux.</p></div>
-<div class="card"><div class="emoji">🎁</div><h3>Cartes cadeaux</h3><p>Une sélection de cartes cadeaux gaming.</p></div>
-<div class="card"><div class="emoji">🎧</div><h3>Accessoires</h3><p>Du matériel pour les passionnés de gaming.</p></div>
-</div>
+  <h2>🛒 Boutique</h2>
+  <div class="grid">
+    <div class="card"><div class="emoji">🎮</div><h3>Jeux vidéo</h3><p>Découvre notre future sélection de jeux.</p><span class="tag">BIENTÔT DISPONIBLE</span></div>
+    <div class="card"><div class="emoji">🎁</div><h3>Cartes cadeaux</h3><p>Une sélection de cartes cadeaux gaming.</p><span class="tag">BIENTÔT DISPONIBLE</span></div>
+    <div class="card"><div class="emoji">🎧</div><h3>Accessoires</h3><p>Du matériel pour les passionnés de gaming.</p><span class="tag">BIENTÔT DISPONIBLE</span></div>
+  </div>
 </section>
 
 <section id="communaute">
-<h2>👥 Communauté</h2>
-<div class="grid">
-<div class="card">
-<div class="emoji">💬</div>
-<h3>Messagerie</h3>
-<p>Discute avec les autres joueurs.</p>
-<div class="tag">BIENTÔT DISPONIBLE</div>
-</div>
-<div class="card">
-<div class="emoji">⭐</div>
-<h3>Profils et niveaux</h3>
-<p>Gagne de l'expérience et collectionne les badges.</p>
-<div class="tag">BIENTÔT DISPONIBLE</div>
-</div>
-</div>
+  <h2>👥 Communauté</h2>
+  <div class="grid">
+    <div class="card"><div class="emoji">💬</div><h3>Messagerie</h3><p>Discute avec les autres joueurs.</p><span class="tag">BIENTÔT DISPONIBLE</span></div>
+    <div class="card"><div class="emoji">⭐</div><h3>Profils et niveaux</h3><p>Gagne de l'expérience et collectionne les badges.</p><span class="tag">EN CONSTRUCTION</span></div>
+  </div>
+</section>
+
+<section id="profil">
+  <h2>👤 Mon profil NEXUS</h2>
+  <p class="section-intro">Consulte tes statistiques et personnalise ton profil joueur.</p>
+  <div id="profile-guest" class="card profile-card">
+    <p>Connecte-toi pour voir ton profil et le personnaliser.</p>
+    <a class="btn" href="#compte" style="margin-top:15px">Aller à mon compte</a>
+  </div>
+  <div id="profile-dashboard" class="card profile-card hidden">
+    <div class="profile-head">
+      <div class="profile-avatar" id="profile-avatar">🎮</div>
+      <div><div class="profile-name" id="profile-username">Joueur NEXUS</div><div class="profile-subtitle">Membre de la communauté NEXUS</div></div>
+    </div>
+    <div class="profile-stats">
+      <div class="stat-box"><div class="stat-value" id="profile-level">Niveau 1</div><div class="stat-label">Niveau NEXUS</div></div>
+      <div class="stat-box"><div class="stat-value" id="profile-xp">0</div><div class="stat-label">XP total</div></div>
+      <div class="stat-box"><div class="stat-value" id="profile-badge-count">1</div><div class="stat-label">Badge débloqué</div></div>
+    </div>
+    <div class="xp-track"><div id="profile-xp-fill" class="" style="height:100%;width:0;background:linear-gradient(90deg,#087cf0,#42a5ff);border-radius:20px"></div></div>
+    <p id="profile-xp-next" class="empty-state" style="font-size:13px">0 / 100 XP pour le prochain niveau</p>
+    <p id="profile-favorite-show" class="profile-subtitle" style="margin-top:12px">Jeu favori : non renseigné</p>
+    <h3 style="margin-top:22px;color:#42a5ff">🏅 Mes badges</h3>
+    <div id="profile-badges" class="badge-list"></div>
+    <div class="profile-editor">
+      <h3>Personnaliser mon profil</h3>
+      <label for="profile-avatar-choice">Mon avatar</label>
+      <select id="profile-avatar-choice">
+        <option value="🎮">🎮 Manette</option><option value="👾">👾 Alien</option><option value="🏆">🏆 Champion</option><option value="🚀">🚀 Fusée</option><option value="⚡">⚡ Éclair</option><option value="🐉">🐉 Dragon</option><option value="🎯">🎯 Cible</option>
+      </select>
+      <label for="profile-favorite-game">Mon jeu favori</label>
+      <select id="profile-favorite-game">
+        <option value="EA SPORTS FC Mobile">EA SPORTS FC Mobile</option>
+        <option value="Fortnite">Fortnite</option><option value="Roblox">Roblox</option><option value="eFootball">eFootball</option><option value="Brawlhalla">Brawlhalla</option><option value="Rocket League">Rocket League</option><option value="Fall Guys">Fall Guys</option><option value="Stumble Guys">Stumble Guys</option><option value="Asphalt Legends">Asphalt Legends</option><option value="Warframe">Warframe</option><option value="Genshin Impact">Genshin Impact</option><option value="Overwatch 2">Overwatch 2</option><option value="VALORANT">VALORANT</option><option value="Marvel Rivals">Marvel Rivals</option><option value="PUBG: Battlegrounds">PUBG: Battlegrounds</option>
+      </select>
+      <button class="small-button" type="button" onclick="enregistrerPersonnalisation()">Enregistrer mon profil</button>
+      <p id="profile-save-message" aria-live="polite" class="empty-state"></p>
+    </div>
+  </div>
 </section>
 
 <section id="actualites">
-<h2>📰 Actualités gaming</h2>
-<div class="card">
-<h3>Bienvenue sur NEXUS GAMING !</h3>
-<p>Notre plateforme gaming se construit progressivement. De nouvelles fonctionnalités arrivent bientôt.</p>
-</div>
+  <h2>📰 Actualités gaming</h2>
+  <div class="card"><h3>Bienvenue sur NEXUS GAMING !</h3><p>Notre plateforme gaming se construit progressivement. De nouvelles fonctionnalités arrivent bientôt.</p></div>
 </section>
 
 <section id="compte">
-<h2>👤 Espace joueur</h2>
-
-<div class="card account-box">
-<h3>Ton compte NEXUS</h3>
-
-<input id="email" type="email"
-placeholder="Ton adresse e-mail"
-autocomplete="email">
-
-<input id="password" type="password"
-placeholder="Ton mot de passe"
-autocomplete="current-password">
-
-<input id="username" type="text"
-placeholder="Ton pseudo"
-maxlength="24">
-
-<div>
-<button type="button" onclick="inscription()">Créer mon compte</button>
-<button type="button" onclick="connexion()">Se connecter</button>
-<button type="button" onclick="deconnexion()">Se déconnecter</button>
-</div>
-
-<p id="auth-message" aria-live="polite"></p>
-<p id="player-info" aria-live="polite"></p>
-
-<!-- SYSTEME XP -->
-<div id="xp-panel" hidden>
-  <div class="xp-top">
-    <strong id="level-label">Niveau 1</strong>
-    <strong id="xp-label">0 XP</strong>
+  <h2>🔐 Espace joueur</h2>
+  <div class="card account-box">
+    <h3>Ton compte NEXUS</h3>
+    <input id="email" type="email" placeholder="Ton adresse e-mail" autocomplete="email">
+    <input id="password" type="password" placeholder="Ton mot de passe" autocomplete="current-password">
+    <input id="username" type="text" placeholder="Ton pseudo (pour l'inscription)" maxlength="24" autocomplete="nickname">
+    <div>
+      <button type="button" onclick="inscription()">Créer mon compte</button>
+      <button type="button" onclick="connexion()">Se connecter</button>
+      <button type="button" onclick="deconnexion()">Se déconnecter</button>
+    </div>
+    <p id="auth-message" aria-live="polite"></p>
+    <p id="player-info" aria-live="polite"></p>
+    <div id="xp-panel" class="hidden">
+      <div class="xp-top"><strong id="level-label">Niveau 1</strong><strong id="xp-label">0 XP</strong></div>
+      <div class="xp-track"><div id="xp-fill"></div></div>
+      <p id="xp-next">0 / 100 XP pour atteindre le niveau 2</p>
+    </div>
   </div>
-
-  <div class="xp-track">
-    <div id="xp-fill"></div>
-  </div>
-
-  <p id="xp-next">0 / 100 XP pour atteindre le niveau 2</p>
-</div>
-
-</div>
 </section>
+</main>
 
-<footer>
-<p>© 2026 NEXUS GAMING - Tous droits réservés</p>
-<p>La communauté gaming.</p>
-</footer>
+<footer><p>© 2026 NEXUS GAMING - Tous droits réservés</p><p>La communauté gaming.</p></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script>
-// CONNEXION A SUPABASE
+// CONFIGURATION SUPABASE : clé publique publishable uniquement.
 const SUPABASE_URL = "https://ajwwpnnzxxawpycrgacu.supabase.co";
 const SUPABASE_KEY = "sb_publishable_fH-iPES-JecJeSS0-cRlPQ_5FZFlVLf";
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+let utilisateurConnecte = null;
 
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+function afficherMessage(id, message) {
+  const element = document.getElementById(id);
+  if (element) element.textContent = message;
+}
 
-// AFFICHER LE PROFIL ET LES XP
+// Charge les données du joueur depuis son propre profil Supabase.
 async function afficherProfil(user) {
-  const playerInfo = document.getElementById("player-info");
-  const usernameInput = document.getElementById("username");
-  const xpPanel = document.getElementById("xp-panel");
-
+  utilisateurConnecte = user;
+  const metadata = user.user_metadata || {};
   const { data: profile, error } = await supabaseClient
     .from("profiles")
     .select("username, xp")
@@ -445,285 +264,204 @@ async function afficherProfil(user) {
     .maybeSingle();
 
   if (error) {
-    xpPanel.hidden = true;
-    playerInfo.textContent =
-      "Bienvenue sur NEXUS, " +
-      (user.user_metadata?.username || "Joueur") + " !";
-
-    document.getElementById("auth-message").textContent =
-      "Profil chargé, mais les XP sont indisponibles : " + error.message;
+    afficherMessage("player-info", "Bienvenue sur NEXUS, " + (metadata.username || "Joueur") + " !");
+    document.getElementById("xp-panel").classList.add("hidden");
+    document.getElementById("profile-dashboard").classList.add("hidden");
+    document.getElementById("profile-guest").classList.remove("hidden");
+    afficherMessage("auth-message", "Profil chargé, mais les XP ne sont pas accessibles pour le moment.");
+    console.error("Chargement du profil :", error);
     return;
   }
 
-  const username =
-    (profile && profile.username) ||
-    user.user_metadata?.username ||
-    usernameInput.value.trim() ||
-    "Joueur NEXUS";
-
+  const username = (profile && profile.username) || metadata.username || "Joueur NEXUS";
   const xp = profile ? Math.max(0, Number(profile.xp) || 0) : 0;
-
-  playerInfo.textContent = "Bienvenue sur NEXUS, " + username + " !";
-
-  // CALCUL DU NIVEAU
   const level = Math.floor(xp / 100) + 1;
   const xpInLevel = xp % 100;
-  const progress = xpInLevel;
+  const avatar = metadata.avatar_icon || "🎮";
+  const favoriteGame = metadata.favorite_game || "Fortnite";
 
-  document.getElementById("level-label").textContent =
-    "Niveau " + level;
+  afficherMessage("player-info", "Bienvenue sur NEXUS, " + username + " !");
+  document.getElementById("level-label").textContent = "Niveau " + level;
+  document.getElementById("xp-label").textContent = xp + " XP";
+  document.getElementById("xp-fill").style.width = xpInLevel + "%";
+  afficherMessage("xp-next", xpInLevel + " / 100 XP pour atteindre le niveau " + (level + 1));
+  document.getElementById("xp-panel").classList.remove("hidden");
 
-  document.getElementById("xp-label").textContent =
-    xp + " XP";
+  // Tableau de bord personnel.
+  document.getElementById("profile-guest").classList.add("hidden");
+  document.getElementById("profile-dashboard").classList.remove("hidden");
+  document.getElementById("profile-avatar").textContent = avatar;
+  afficherMessage("profile-username", username);
+  afficherMessage("profile-level", "Niveau " + level);
+  afficherMessage("profile-xp", String(xp));
+  document.getElementById("profile-xp-fill").style.width = xpInLevel + "%";
+  afficherMessage("profile-xp-next", xpInLevel + " / 100 XP pour le prochain niveau");
+  afficherMessage("profile-favorite-show", "Jeu favori : " + favoriteGame);
+  document.getElementById("profile-avatar-choice").value = avatar;
+  document.getElementById("profile-favorite-game").value = favoriteGame;
 
-  document.getElementById("xp-fill").style.width =
-    progress + "%";
-
-  document.getElementById("xp-next").textContent =
-    xpInLevel + " / 100 XP pour atteindre le niveau " + (level + 1);
-
-  xpPanel.hidden = false;
+  const badgeContainer = document.getElementById("profile-badges");
+  badgeContainer.replaceChildren();
+  const badges = [{min:0,label:"🎮 Nouveau joueur"},{min:100,label:"⭐ Explorateur"},{min:500,label:"🔥 Vétéran"},{min:1000,label:"👑 Légende"}]
+    .filter(badge => xp >= badge.min);
+  afficherMessage("profile-badge-count", String(badges.length));
+  badges.forEach(badge => {
+    const item = document.createElement("span");
+    item.className = "player-badge";
+    item.textContent = badge.label;
+    badgeContainer.appendChild(item);
+  });
 }
 
-// INSCRIPTION
 async function inscription() {
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
   const username = document.getElementById("username").value.trim();
   const message = document.getElementById("auth-message");
-
-  if (!email || !password || !username) {
-    message.textContent = "Remplis tous les champs.";
-    return;
-  }
-
-  if (username.length < 3) {
-    message.textContent = "Ton pseudo doit contenir au moins 3 caractères.";
-    return;
-  }
-
+  if (!email || !password || !username) { message.textContent = "Remplis tous les champs."; return; }
+  if (username.length < 3 || username.length > 24) { message.textContent = "Ton pseudo doit contenir entre 3 et 24 caractères."; return; }
   message.textContent = "Création du compte en cours...";
-
   try {
     const { data, error } = await supabaseClient.auth.signUp({
-      email,
-      password,
-      options: {
-        data: {
-          username: username
-        }
-      }
+      email, password, options: { data: { username } }
     });
-
-    if (error) {
-      message.textContent = error.message;
-      return;
-    }
-
+    if (error) { message.textContent = error.message; return; }
     if (data.session && data.user) {
       message.textContent = "Compte créé avec succès !";
       await afficherProfil(data.user);
     } else {
-      message.textContent =
-        "Compte créé ! Vérifie tes e-mails pour confirmer ton inscription.";
+      message.textContent = "Compte créé ! Vérifie tes e-mails pour confirmer ton inscription.";
     }
-
-  } catch (error) {
-    message.textContent = "Erreur : " + error.message;
-  }
+  } catch (error) { message.textContent = "Erreur : " + error.message; }
 }
 
-// CONNEXION
 async function connexion() {
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
   const message = document.getElementById("auth-message");
-
-  if (!email || !password) {
-    message.textContent = "Remplis ton e-mail et ton mot de passe.";
-    return;
-  }
-
+  if (!email || !password) { message.textContent = "Remplis ton e-mail et ton mot de passe."; return; }
   message.textContent = "Connexion en cours...";
-
   try {
-    const { data, error } = await supabaseClient.auth.signInWithPassword({
-      email,
-      password
-    });
-
-    if (error) {
-      message.textContent = error.message;
-      return;
-    }
-
+    const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+    if (error) { message.textContent = error.message; return; }
     message.textContent = "Connexion réussie !";
-
-    if (data.user) {
-      await afficherProfil(data.user);
-    }
-
-  } catch (error) {
-    message.textContent = "Erreur : " + error.message;
-  }
+    if (data.user) await afficherProfil(data.user);
+  } catch (error) { message.textContent = "Erreur : " + error.message; }
 }
 
-// DECONNEXION
 async function deconnexion() {
   const message = document.getElementById("auth-message");
-  const playerInfo = document.getElementById("player-info");
-  const xpPanel = document.getElementById("xp-panel");
-
   const { error } = await supabaseClient.auth.signOut();
-
-  if (error) {
-    message.textContent = error.message;
-    return;
-  }
-
+  if (error) { message.textContent = error.message; return; }
+  utilisateurConnecte = null;
   message.textContent = "Déconnexion réussie !";
-  playerInfo.textContent = "";
-  xpPanel.hidden = true;
+  document.getElementById("player-info").textContent = "";
+  document.getElementById("xp-panel").classList.add("hidden");
+  document.getElementById("profile-dashboard").classList.add("hidden");
+  document.getElementById("profile-guest").classList.remove("hidden");
 }
 
-// RESTAURER LA SESSION
-async function restaurerSession() {
-  const { data, error } = await supabaseClient.auth.getSession();
+// Personnalisation enregistrée dans les métadonnées du compte Supabase.
+async function enregistrerPersonnalisation() {
+  const message = document.getElementById("profile-save-message");
+  if (!utilisateurConnecte) { message.textContent = "Connecte-toi pour personnaliser ton profil."; return; }
+  const avatar_icon = document.getElementById("profile-avatar-choice").value;
+  const favorite_game = document.getElementById("profile-favorite-game").value;
+  message.textContent = "Enregistrement...";
+  const { data, error } = await supabaseClient.auth.updateUser({
+    data: { avatar_icon, favorite_game }
+  });
+  if (error) { message.textContent = "Impossible d'enregistrer : " + error.message; return; }
+  if (data.user) await afficherProfil(data.user);
+  message.textContent = "Ton profil a été mis à jour !";
+}
 
-  if (error) return;
-
-  if (data.session && data.session.user) {
-    await afficherProfil(data.session.user);
-    document.getElementById("auth-message").textContent =
-      "Tu es déjà connecté !";
+// Classement global : les rangs et niveaux sont renvoyés par la fonction SQL.
+async function chargerClassement() {
+  const container = document.getElementById("nexus-leaderboard");
+  container.textContent = "Chargement du classement...";
+  try {
+    const { data, error } = await supabaseClient.rpc("get_nexus_xp_leaderboard");
+    if (error) throw error;
+    if (!data || data.length === 0) { container.textContent = "Aucun joueur dans le classement pour le moment."; return; }
+    container.replaceChildren();
+    data.forEach(player => {
+      const row = document.createElement("div");
+      row.className = "leaderboard-row";
+      const name = document.createElement("strong");
+      const rank = Number(player.rank_position);
+      const medal = rank === 1 ? "🥇" : rank === 2 ? "🥈" : rank === 3 ? "🥉" : "#" + rank;
+      name.textContent = medal + " " + player.username;
+      const stats = document.createElement("span");
+      stats.className = "leaderboard-stats";
+      stats.textContent = "Niveau " + player.level + " · " + player.xp + " XP";
+      row.append(name, stats);
+      container.appendChild(row);
+    });
+  } catch (error) {
+    container.textContent = "Impossible de charger le classement. Réessaie plus tard.";
+    console.error("Classement :", error);
   }
 }
 
-// MINI-JEU NEXUS REFLEX
+// Mini-jeu NEXUS REFLEX : le score de ce test ne distribue pas encore d'XP.
 let nexusReflexTimer = null;
 let nexusReflexSeconds = 20;
 let nexusReflexScore = 0;
-
 function ouvrirNexusReflex() {
   const panel = document.getElementById("nexus-reflex-panel");
-  panel.hidden = false;
+  panel.classList.remove("hidden");
   panel.scrollIntoView({ behavior: "smooth", block: "center" });
 }
-
 function demarrerNexusReflex() {
   clearInterval(nexusReflexTimer);
-
   nexusReflexSeconds = 20;
   nexusReflexScore = 0;
-
   const target = document.getElementById("nexus-reflex-target");
-  const message = document.getElementById("nexus-reflex-message");
-
   target.disabled = false;
-  message.textContent = "C'est parti ! Tape le bouton le plus vite possible !";
-
-  document.getElementById("nexus-reflex-score").textContent = 0;
-  document.getElementById("nexus-reflex-time").textContent = 20;
-
+  afficherMessage("nexus-reflex-message", "C'est parti ! Tape le bouton le plus vite possible !");
+  afficherMessage("nexus-reflex-score", "0");
+  afficherMessage("nexus-reflex-time", "20");
   nexusReflexTimer = setInterval(() => {
     nexusReflexSeconds--;
-
-    document.getElementById("nexus-reflex-time").textContent =
-      nexusReflexSeconds;
-
+    afficherMessage("nexus-reflex-time", String(nexusReflexSeconds));
     if (nexusReflexSeconds <= 0) {
       clearInterval(nexusReflexTimer);
       target.disabled = true;
-
-      message.textContent =
-        "Terminé ! Ton score est de " + nexusReflexScore + " touches.";
+      afficherMessage("nexus-reflex-message", "Terminé ! Ton score est de " + nexusReflexScore + " touches.");
     }
   }, 1000);
 }
-
 function taperNexusReflex() {
-  if (nexusReflexSeconds <= 0) return;
-
+  if (nexusReflexSeconds <= 0 || !nexusReflexTimer) return;
   nexusReflexScore++;
-
-  document.getElementById("nexus-reflex-score").textContent =
-    nexusReflexScore;
+  afficherMessage("nexus-reflex-score", String(nexusReflexScore));
 }
 
-// RECHERCHE DES JEUX
 function filtrerJeuxNexus() {
-  const query = document.getElementById("nexus-game-search")
-    .value.toLowerCase().trim();
-
-  const cards = document.querySelectorAll(
-    "#nexus-jeux-catalogue .nexus-game-card"
-  );
-
+  const query = document.getElementById("nexus-game-search").value.toLowerCase().trim();
+  const cards = document.querySelectorAll("#nexus-jeux-catalogue .nexus-game-card");
   let visible = 0;
-
   cards.forEach(card => {
     const matches = card.dataset.search.includes(query);
-    card.hidden = !matches;
-
+    card.classList.toggle("hidden", !matches);
     if (matches) visible++;
   });
-
-  document.getElementById("nexus-no-games").hidden = visible !== 0;
+  document.getElementById("nexus-no-games").classList.toggle("hidden", visible !== 0);
 }
 
-async function chargerClassement() {
-  const container = document.getElementById("nexus-leaderboard");
-
-  if (!container) return;
-
-  container.textContent = "Chargement du classement...";
-
-  const { data, error } = await supabaseClient.rpc(
-    "get_nexus_xp_leaderboard"
-  );
-
-  if (error) {
-    container.textContent = "Impossible de charger le classement.";
-    console.error(error);
-    return;
+async function restaurerSession() {
+  const { data, error } = await supabaseClient.auth.getSession();
+  if (error) { console.error(error); return; }
+  if (data.session && data.session.user) {
+    await afficherProfil(data.session.user);
+    afficherMessage("auth-message", "Tu es déjà connecté !");
   }
-
-  if (!data || data.length === 0) {
-    container.textContent = "Aucun joueur pour le moment.";
-    return;
-  }
-
-  container.replaceChildren();
-
-  data.forEach(player => {
-    const row = document.createElement("div");
-
-    row.style.cssText =
-      "display:flex;justify-content:space-between;gap:12px;padding:14px 5px;border-bottom:1px solid #25405f;flex-wrap:wrap";
-
-    const name = document.createElement("strong");
-    const rank = Number(player.rank_position);
-
-    const medal = rank === 1 ? "🥇" :
-                  rank === 2 ? "🥈" :
-                  rank === 3 ? "🥉" : "#" + rank;
-
-    name.textContent = medal + " " + player.username;
-
-    const stats = document.createElement("span");
-    stats.style.color = "#42a5ff";
-    stats.textContent =
-      "Niveau " + player.level + " · " + player.xp + " XP";
-
-    row.append(name, stats);
-    container.appendChild(row);
-  });
 }
 
+// Chargement initial des éléments publics et de la session.
 chargerClassement();
-
 restaurerSession();
 </script>
-
 </body>
 </html>
