@@ -141,6 +141,7 @@ const SUPABASE_KEY = "sb_publishable_fH-iPES-JecJeSS0-cRlPQ_5FZFlVLf";
   <button onclick="connexion()">Se connecter</button>
 
   <p id="auth-message"></p>
+<p id="player-info"></p>
 </section>
 
 <script>
@@ -175,14 +176,49 @@ async function inscription() {
 async function connexion() {
   const email = document.getElementById("email").value;
   const password = document.getElementById("password").value;
+  const message = document.getElementById("auth-message");
+  const playerInfo = document.getElementById("player-info");
 
-  const { error } = await supabaseClient.auth.signInWithPassword({
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
     email,
     password
   });
 
-  document.getElementById("auth-message").textContent =
-    error ? error.message : "Connexion réussie !";
+  if (error) {
+    message.textContent = error.message;
+    return;
+  }
+
+  const user = data.user;
+
+  const { data: profile, error: profileError } = await supabaseClient
+    .from("profiles")
+    .select("username")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  if (profileError) {
+    message.textContent = "Impossible de charger ton profil.";
+    return;
+  }
+
+  const username = profile?.username ||
+    user.user_metadata?.username ||
+    "Joueur";
+
+  if (!profile) {
+    const { error: insertError } = await supabaseClient
+      .from("profiles")
+      .insert({ id: user.id, username });
+
+    if (insertError) {
+      message.textContent = insertError.message;
+      return;
+    }
+  }
+
+  message.textContent = "Connexion réussie !";
+  playerInfo.textContent = "Bienvenue sur NEXUS, " + username + " !";
 }
   async function deconnexion() {
   const { error } = await supabaseClient.auth.signOut();
