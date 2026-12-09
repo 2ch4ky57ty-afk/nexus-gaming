@@ -37,6 +37,7 @@ h2{font-size:clamp(24px,4vw,32px);margin-bottom:20px}
 .account-box input{margin:9px 0}
 .account-box button,.small-button{background:var(--blue2);color:white;border:0;border-radius:8px;padding:11px 15px;margin:5px 3px;cursor:pointer;font-weight:bold}
 .account-box button:hover,.small-button:hover{background:#0064ca}
+button:disabled{opacity:.55;cursor:not-allowed}
 #auth-message{margin-top:13px;color:var(--muted);overflow-wrap:anywhere}
 #player-info{margin-top:10px;color:#42a5ff;font-size:19px;font-weight:bold}
 #xp-panel{margin-top:20px;text-align:left;background:var(--panel2);border:1px solid #254a78;border-radius:11px;padding:17px}
@@ -69,8 +70,22 @@ h2{font-size:clamp(24px,4vw,32px);margin-bottom:20px}
 .hidden{display:none!important}
 .empty-state{color:var(--muted);padding:12px 0}
 footer{text-align:center;padding:28px 15px;background:#101a2d;color:#9eb2ce;margin-top:25px}
-footer p+p{margin-top:5px}
+
+/* Messagerie NEXUS */
+#messages .message-layout{display:grid;grid-template-columns:minmax(220px,.8fr) minmax(280px,1.5fr);gap:16px}
+.message-list,.message-chat{background:#0b172b;border:1px solid #254a78;border-radius:12px;padding:15px;min-width:0}
+.message-player,.message-bubble{padding:11px;margin:7px 0;border-radius:9px;background:#172d4a}
+.message-player{display:block;width:100%;text-align:left;color:white;border:1px solid #294c75;cursor:pointer;font-size:14px}
+.message-player:hover,.message-player.active{border-color:#168cff;background:#19395e}
+.message-history{height:320px;overflow-y:auto;padding:10px;background:#080d18;border-radius:9px;margin:12px 0}
+.message-bubble{max-width:85%;overflow-wrap:anywhere;white-space:pre-wrap}
+.message-bubble.mine{margin-left:auto;background:#075eb5}
+.message-date{font-size:11px;color:#bdcce0;margin-top:4px}
+.message-chat input{width:100%;padding:12px;border-radius:8px;border:1px solid #294c75;margin:7px 0;background:#f8fbff;color:#152033;font-size:15px}
+.message-status{color:#bdcce0;font-size:13px;margin:8px 0;min-height:20px}
+.message-hint{font-size:12px;color:#91a9c5;margin-top:8px}
 @media(max-width:720px){header{position:static;justify-content:center;text-align:center}nav{justify-content:center;gap:9px}.hero{padding:65px 16px}section{padding:42px 18px}.grid{grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px}.card{padding:17px}.logo{font-size:24px}}
+@media(max-width:650px){#messages .message-layout{grid-template-columns:1fr}.message-history{height:280px}}
 @media(max-width:380px){.grid{grid-template-columns:1fr}nav a{font-size:13px}}
 </style>
 </head>
@@ -84,6 +99,7 @@ footer p+p{margin-top:5px}
     <a href="#tournois">Tournois</a>
     <a href="#boutique">Boutique</a>
     <a href="#communaute">Communauté</a>
+    <a href="#messages">Messages</a>
     <a href="#profil">Mon profil</a>
     <a href="#compte">Mon compte</a>
   </nav>
@@ -99,7 +115,6 @@ footer p+p{margin-top:5px}
 <section id="jeux">
   <h2>🎮 JOUER SUR NEXUS</h2>
   <p class="section-intro">Découvre notre premier mini-jeu jouable directement ici et explore le catalogue gaming.</p>
-
   <div class="card" style="margin-bottom:28px;text-align:center">
     <div class="emoji">⚡</div>
     <h3>NEXUS REFLEX</h3>
@@ -113,7 +128,6 @@ footer p+p{margin-top:5px}
       <p id="nexus-reflex-message" aria-live="polite">Appuie sur commencer pour jouer.</p>
     </div>
   </div>
-
   <h2>🔎 Explorer les jeux</h2>
   <input class="search-input" id="nexus-game-search" type="search" placeholder="Rechercher un jeu..." oninput="filtrerJeuxNexus()" aria-label="Rechercher un jeu">
   <div class="grid" id="nexus-jeux-catalogue">
@@ -166,8 +180,34 @@ footer p+p{margin-top:5px}
 <section id="communaute">
   <h2>👥 Communauté</h2>
   <div class="grid">
-    <div class="card"><div class="emoji">💬</div><h3>Messagerie</h3><p>Discute avec les autres joueurs.</p><span class="tag">BIENTÔT DISPONIBLE</span></div>
+    <div class="card"><div class="emoji">💬</div><h3>Messagerie</h3><p>Discute avec les autres joueurs en privé.</p><a class="btn" href="#messages" style="margin-top:14px">Ouvrir les messages</a></div>
     <div class="card"><div class="emoji">⭐</div><h3>Profils et niveaux</h3><p>Gagne de l'expérience et collectionne les badges.</p><span class="tag">EN CONSTRUCTION</span></div>
+  </div>
+</section>
+
+<section id="messages">
+  <h2>💬 Messagerie NEXUS</h2>
+  <p class="section-intro">Recherche un joueur avec son pseudo et discute en privé.</p>
+  <div class="card" style="margin-bottom:18px">
+    <h3>🔎 Rechercher un joueur</h3>
+    <input class="search-input" id="message-search" type="search" placeholder="Entre un pseudo..." autocomplete="off" style="margin-top:12px;margin-bottom:8px" oninput="rechercherJoueurs()">
+    <div id="message-search-results"></div>
+    <p id="message-status" class="message-status" aria-live="polite"></p>
+  </div>
+  <div class="message-layout">
+    <div class="message-list">
+      <h3>Mes conversations</h3>
+      <div id="message-conversations"><p class="empty-state">Connecte-toi pour voir tes conversations.</p></div>
+    </div>
+    <div class="message-chat">
+      <h3 id="message-chat-title">Choisis une conversation</h3>
+      <div id="message-history" class="message-history" aria-live="polite"><p class="empty-state">Tes messages apparaîtront ici.</p></div>
+      <form id="message-form" onsubmit="event.preventDefault(); envoyerMessage();">
+        <input id="message-input" type="text" maxlength="2000" placeholder="Écris ton message..." autocomplete="off" disabled aria-label="Ton message">
+        <button class="small-button" id="message-send" type="submit" disabled>Envoyer</button>
+      </form>
+      <p class="message-hint">Les messages sont privés entre les deux participants.</p>
+    </div>
   </div>
 </section>
 
@@ -188,7 +228,7 @@ footer p+p{margin-top:5px}
       <div class="stat-box"><div class="stat-value" id="profile-xp">0</div><div class="stat-label">XP total</div></div>
       <div class="stat-box"><div class="stat-value" id="profile-badge-count">1</div><div class="stat-label">Badge débloqué</div></div>
     </div>
-    <div class="xp-track"><div id="profile-xp-fill" class="" style="height:100%;width:0;background:linear-gradient(90deg,#087cf0,#42a5ff);border-radius:20px"></div></div>
+    <div class="xp-track"><div id="profile-xp-fill" style="height:100%;width:0;background:linear-gradient(90deg,#087cf0,#42a5ff);border-radius:20px"></div></div>
     <p id="profile-xp-next" class="empty-state" style="font-size:13px">0 / 100 XP pour le prochain niveau</p>
     <p id="profile-favorite-show" class="profile-subtitle" style="margin-top:12px">Jeu favori : non renseigné</p>
     <h3 style="margin-top:22px;color:#42a5ff">🏅 Mes badges</h3>
@@ -242,7 +282,7 @@ footer p+p{margin-top:5px}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-// CONFIGURATION SUPABASE : clé publique publishable uniquement.
+// CONFIGURATION SUPABASE : utiliser uniquement la clé publique publishable dans le navigateur.
 const SUPABASE_URL = "https://ajwwpnnzxxawpycrgacu.supabase.co";
 const SUPABASE_KEY = "sb_publishable_fH-iPES-JecJeSS0-cRlPQ_5FZFlVLf";
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -270,6 +310,7 @@ async function afficherProfil(user) {
     document.getElementById("profile-guest").classList.remove("hidden");
     afficherMessage("auth-message", "Profil chargé, mais les XP ne sont pas accessibles pour le moment.");
     console.error("Chargement du profil :", error);
+    await chargerConversations();
     return;
   }
 
@@ -287,7 +328,6 @@ async function afficherProfil(user) {
   afficherMessage("xp-next", xpInLevel + " / 100 XP pour atteindre le niveau " + (level + 1));
   document.getElementById("xp-panel").classList.remove("hidden");
 
-  // Tableau de bord personnel.
   document.getElementById("profile-guest").classList.add("hidden");
   document.getElementById("profile-dashboard").classList.remove("hidden");
   document.getElementById("profile-avatar").textContent = avatar;
@@ -311,6 +351,8 @@ async function afficherProfil(user) {
     item.textContent = badge.label;
     badgeContainer.appendChild(item);
   });
+
+  await chargerConversations();
 }
 
 async function inscription() {
@@ -354,11 +396,23 @@ async function deconnexion() {
   const { error } = await supabaseClient.auth.signOut();
   if (error) { message.textContent = error.message; return; }
   utilisateurConnecte = null;
+  arreterActualisationMessages();
+  conversationActive = null;
+  mesConversations = [];
   message.textContent = "Déconnexion réussie !";
   document.getElementById("player-info").textContent = "";
   document.getElementById("xp-panel").classList.add("hidden");
   document.getElementById("profile-dashboard").classList.add("hidden");
   document.getElementById("profile-guest").classList.remove("hidden");
+  document.getElementById("message-conversations").textContent = "Connecte-toi pour voir tes conversations.";
+  document.getElementById("message-history").textContent = "Tes messages apparaîtront ici.";
+  document.getElementById("message-chat-title").textContent = "Choisis une conversation";
+  document.getElementById("message-input").value = "";
+  document.getElementById("message-input").disabled = true;
+  document.getElementById("message-send").disabled = true;
+  document.getElementById("message-search-results").replaceChildren();
+  document.getElementById("message-search").value = "";
+  afficherMessage("message-status", "Connecte-toi pour utiliser la messagerie.");
 }
 
 // Personnalisation enregistrée dans les métadonnées du compte Supabase.
@@ -368,9 +422,7 @@ async function enregistrerPersonnalisation() {
   const avatar_icon = document.getElementById("profile-avatar-choice").value;
   const favorite_game = document.getElementById("profile-favorite-game").value;
   message.textContent = "Enregistrement...";
-  const { data, error } = await supabaseClient.auth.updateUser({
-    data: { avatar_icon, favorite_game }
-  });
+  const { data, error } = await supabaseClient.auth.updateUser({ data: { avatar_icon, favorite_game } });
   if (error) { message.textContent = "Impossible d'enregistrer : " + error.message; return; }
   if (data.user) await afficherProfil(data.user);
   message.textContent = "Ton profil a été mis à jour !";
@@ -427,6 +479,7 @@ function demarrerNexusReflex() {
     afficherMessage("nexus-reflex-time", String(nexusReflexSeconds));
     if (nexusReflexSeconds <= 0) {
       clearInterval(nexusReflexTimer);
+      nexusReflexTimer = null;
       target.disabled = true;
       afficherMessage("nexus-reflex-message", "Terminé ! Ton score est de " + nexusReflexScore + " touches.");
     }
@@ -450,12 +503,256 @@ function filtrerJeuxNexus() {
   document.getElementById("nexus-no-games").classList.toggle("hidden", visible !== 0);
 }
 
+/* ==================== MESSAGERIE PRIVÉE ==================== */
+let mesConversations = [];
+let conversationActive = null;
+let messagesPolling = null;
+let rechercheTimer = null;
+
+function arreterActualisationMessages() {
+  if (messagesPolling) {
+    clearInterval(messagesPolling);
+    messagesPolling = null;
+  }
+  clearTimeout(rechercheTimer);
+}
+
+async function rechercherJoueurs() {
+  clearTimeout(rechercheTimer);
+  const resultat = document.getElementById("message-search-results");
+  const pseudo = document.getElementById("message-search").value.trim();
+  resultat.replaceChildren();
+
+  if (!utilisateurConnecte) {
+    resultat.textContent = "Connecte-toi pour rechercher des joueurs.";
+    return;
+  }
+  if (pseudo.length < 2) {
+    resultat.textContent = pseudo.length ? "Entre au moins 2 caractères." : "";
+    return;
+  }
+
+  resultat.textContent = "Recherche...";
+  rechercheTimer = setTimeout(async () => {
+    const { data, error } = await supabaseClient
+      .from("profiles")
+      .select("id, username")
+      .ilike("username", "%" + pseudo.replace(/[%_]/g, "\\$&") + "%")
+      .neq("id", utilisateurConnecte.id)
+      .limit(10);
+
+    if (document.getElementById("message-search").value.trim() !== pseudo) return;
+    resultat.replaceChildren();
+
+    if (error) {
+      resultat.textContent = "Erreur pendant la recherche. Vérifie les autorisations de lecture des profils.";
+      console.error("Recherche des joueurs :", error);
+      return;
+    }
+    if (!data || data.length === 0) {
+      resultat.textContent = "Aucun joueur trouvé.";
+      return;
+    }
+
+    data.forEach(joueur => {
+      const bouton = document.createElement("button");
+      bouton.type = "button";
+      bouton.className = "message-player";
+      bouton.textContent = "👤 " + joueur.username + " — Envoyer un message";
+      bouton.addEventListener("click", () => ouvrirOuCreerConversation(joueur));
+      resultat.appendChild(bouton);
+    });
+  }, 350);
+}
+
+async function chargerConversations() {
+  const liste = document.getElementById("message-conversations");
+  if (!utilisateurConnecte) {
+    liste.textContent = "Connecte-toi pour voir tes conversations.";
+    return;
+  }
+
+  const id = utilisateurConnecte.id;
+  const { data, error } = await supabaseClient
+    .from("conversations")
+    .select("id, participant_one, participant_two, created_at")
+    .or("participant_one.eq." + id + ",participant_two.eq." + id)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    liste.textContent = "Impossible de charger les conversations. Vérifie les règles d'accès Supabase.";
+    console.error("Chargement des conversations :", error);
+    return;
+  }
+
+  mesConversations = data || [];
+  liste.replaceChildren();
+  if (mesConversations.length === 0) {
+    liste.textContent = "Aucune conversation pour le moment. Recherche un joueur pour commencer.";
+    return;
+  }
+
+  const autresIds = [...new Set(mesConversations.map(c =>
+    c.participant_one === id ? c.participant_two : c.participant_one
+  ))];
+
+  const { data: profils, error: profilError } = await supabaseClient
+    .from("profiles")
+    .select("id, username")
+    .in("id", autresIds);
+
+  if (profilError) {
+    liste.textContent = "Impossible de charger les pseudos des joueurs.";
+    console.error("Chargement des profils des conversations :", profilError);
+    return;
+  }
+
+  const noms = Object.fromEntries((profils || []).map(p => [p.id, p.username]));
+  mesConversations.forEach(conversation => {
+    const autreId = conversation.participant_one === id
+      ? conversation.participant_two : conversation.participant_one;
+    const bouton = document.createElement("button");
+    bouton.type = "button";
+    bouton.className = "message-player" + (conversationActive === conversation.id ? " active" : "");
+    bouton.textContent = "💬 " + (noms[autreId] || "Joueur NEXUS");
+    bouton.addEventListener("click", () => ouvrirConversation(conversation.id, noms[autreId] || "Joueur NEXUS"));
+    liste.appendChild(bouton);
+  });
+}
+
+async function ouvrirOuCreerConversation(joueur) {
+  if (!utilisateurConnecte) return;
+  const status = document.getElementById("message-status");
+  status.textContent = "Ouverture de la conversation...";
+  await chargerConversations();
+
+  const existante = mesConversations.find(c =>
+    (c.participant_one === utilisateurConnecte.id && c.participant_two === joueur.id) ||
+    (c.participant_two === utilisateurConnecte.id && c.participant_one === joueur.id)
+  );
+
+  if (existante) {
+    await ouvrirConversation(existante.id, joueur.username);
+    status.textContent = "";
+    return;
+  }
+
+  const { data, error } = await supabaseClient
+    .from("conversations")
+    .insert({
+      participant_one: utilisateurConnecte.id,
+      participant_two: joueur.id
+    })
+    .select("id")
+    .single();
+
+  if (error) {
+    status.textContent = "Impossible de créer la conversation. Vérifie la règle « Créer une conversation » dans Supabase.";
+    console.error("Création de la conversation :", error);
+    return;
+  }
+
+  await chargerConversations();
+  await ouvrirConversation(data.id, joueur.username);
+  status.textContent = "Conversation créée !";
+}
+
+async function ouvrirConversation(id, pseudo) {
+  conversationActive = id;
+  document.getElementById("message-chat-title").textContent = "Discussion avec " + pseudo;
+  document.getElementById("message-input").disabled = false;
+  document.getElementById("message-send").disabled = false;
+  await chargerMessages();
+
+  if (messagesPolling) clearInterval(messagesPolling);
+  messagesPolling = setInterval(() => {
+    if (conversationActive === id && utilisateurConnecte) chargerMessages();
+  }, 5000);
+
+  await chargerConversations();
+}
+
+async function chargerMessages() {
+  if (!conversationActive || !utilisateurConnecte) return;
+  const idConversation = conversationActive;
+  const historique = document.getElementById("message-history");
+
+  const { data, error } = await supabaseClient
+    .from("messages")
+    .select("id, sender_id, content, created_at")
+    .eq("conversation_id", idConversation)
+    .order("created_at", { ascending: true })
+    .limit(100);
+
+  if (conversationActive !== idConversation) return;
+  if (error) {
+    historique.textContent = "Impossible de charger les messages. Vérifie les autorisations Supabase.";
+    console.error("Chargement des messages :", error);
+    return;
+  }
+
+  const ancienScroll = historique.scrollTop;
+  const etaitEnBas = historique.scrollHeight - historique.scrollTop - historique.clientHeight < 40;
+  historique.replaceChildren();
+
+  if (!data || data.length === 0) {
+    const vide = document.createElement("p");
+    vide.className = "empty-state";
+    vide.textContent = "Commence la conversation !";
+    historique.appendChild(vide);
+    return;
+  }
+
+  data.forEach(message => {
+    const bulle = document.createElement("div");
+    bulle.className = "message-bubble" + (message.sender_id === utilisateurConnecte.id ? " mine" : "");
+    const contenu = document.createElement("div");
+    contenu.textContent = message.content;
+    const date = document.createElement("div");
+    date.className = "message-date";
+    date.textContent = new Date(message.created_at).toLocaleString("fr-FR");
+    bulle.append(contenu, date);
+    historique.appendChild(bulle);
+  });
+
+  historique.scrollTop = etaitEnBas ? historique.scrollHeight : ancienScroll;
+}
+
+async function envoyerMessage() {
+  if (!utilisateurConnecte || !conversationActive) return;
+  const input = document.getElementById("message-input");
+  const contenu = input.value.trim();
+  if (!contenu) return;
+
+  const bouton = document.getElementById("message-send");
+  bouton.disabled = true;
+
+  const { error } = await supabaseClient.from("messages").insert({
+    conversation_id: conversationActive,
+    sender_id: utilisateurConnecte.id,
+    content: contenu
+  });
+
+  bouton.disabled = false;
+  if (error) {
+    afficherMessage("message-status", "Erreur lors de l'envoi. Vérifie les règles d'accès aux messages.");
+    console.error("Envoi du message :", error);
+    return;
+  }
+
+  input.value = "";
+  afficherMessage("message-status", "");
+  await chargerMessages();
+}
+
 async function restaurerSession() {
   const { data, error } = await supabaseClient.auth.getSession();
   if (error) { console.error(error); return; }
   if (data.session && data.session.user) {
     await afficherProfil(data.session.user);
     afficherMessage("auth-message", "Tu es déjà connecté !");
+  } else {
+    afficherMessage("message-status", "Connecte-toi pour utiliser la messagerie.");
   }
 }
 
