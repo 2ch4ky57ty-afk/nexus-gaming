@@ -93,7 +93,23 @@ footer{text-align:center;padding:30px;background:#101a2d;color:#9eb2ce}
 
 <section id="compte">
 <h2>👤 Espace joueur</h2>
-<div class="card"><h3>Ton compte NEXUS</h3><p>L'inscription et la connexion seront ajoutées dans une prochaine étape.</p><div class="tag">BIENTÔT DISPONIBLE</div></div>
+<div class="card" style="max-width:520px;margin:auto;text-align:center">
+  <h3>Ton compte NEXUS</h3>
+
+  <input id="email" type="email" placeholder="Ton adresse e-mail"
+  style="padding:12px;width:100%;margin:10px 0">
+
+  <input id="password" type="password" placeholder="Ton mot de passe"
+  style="padding:12px;width:100%;margin:10px 0">
+
+  <input id="username" type="text" placeholder="Ton pseudo"
+  style="padding:12px;width:100%;margin:10px 0">
+
+  <button type="button" onclick="inscription()">Créer mon compte</button>
+  <button type="button" onclick="connexion()">Se connecter</button>
+
+  <p id="auth-message"></p>
+</div>
 </section>
 
 <footer>
