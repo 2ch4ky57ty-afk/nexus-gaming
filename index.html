@@ -350,11 +350,15 @@ async function ouvrirProfilPublic(username) {
     .eq("username", username)
     .single();
 
-  if (error || !joueur) {
-    console.error("Erreur profil public :", error);
-    alert("Impossible de charger ce profil.");
-    return;
-  }
+if (error || !joueur) {
+  alert(
+    error
+      ? "Erreur Supabase : " + error.message
+      : "Aucun profil trouvé pour : " + username
+  );
+  console.error("Erreur profil public :", error);
+  return;
+}
 
   document.getElementById("public-profile-avatar").textContent =
     joueur.avatar || "🎮";
