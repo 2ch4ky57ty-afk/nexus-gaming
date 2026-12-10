@@ -539,7 +539,13 @@ async function chargerClassement() {
       const name = document.createElement("strong");
       const rank = Number(player.rank_position);
       const medal = rank === 1 ? "🥇" : rank === 2 ? "🥈" : rank === 3 ? "🥉" : "#" + rank;
-      name.textContent = medal + " " + player.username;
+    name.textContent = medal + " " + player.username;
+name.style.cursor = "pointer";
+name.style.color = "#42a5ff";
+name.title = "Voir le profil de " + player.username;
+name.addEventListener("click", () => {
+  ouvrirProfilPublic(player.id);
+});
       const stats = document.createElement("span");
       stats.className = "leaderboard-stats";
       stats.textContent = "Niveau " + player.level + " · " + player.xp + " XP";
