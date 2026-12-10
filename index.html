@@ -343,14 +343,15 @@ function afficherMessage(id, message) {
 }
 
 // Charge les données du joueur depuis son propre profil Supabase.
-  async function ouvrirProfilPublic(userId) {
-  const { data: joueur, error } = await supabase
+async function ouvrirProfilPublic(username) {
+  const { data: joueur, error } = await supabaseClient
     .from("profiles")
     .select("id, username, avatar, favorite_game, level, xp, win")
-  .eq("username", userId)
+    .eq("username", username)
     .single();
 
   if (error || !joueur) {
+    console.error("Erreur profil public :", error);
     alert("Impossible de charger ce profil.");
     return;
   }
@@ -378,7 +379,6 @@ function afficherMessage(id, message) {
 
   document.getElementById("public-profile-modal").classList.remove("hidden");
 }
-
 function fermerProfilPublic() {
   document.getElementById("public-profile-modal").classList.add("hidden");
 }
