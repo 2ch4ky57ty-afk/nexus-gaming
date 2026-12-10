@@ -15,6 +15,15 @@ header{position:sticky;top:0;z-index:10;background:rgba(16,26,45,.96);backdrop-f
 nav{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
 nav a{color:white;text-decoration:none;font-size:14px;padding:7px 2px}
 nav a:hover{color:var(--blue)}
+  .notification-count{
+  display:inline-block;
+  background:#e63946;
+  color:white;
+  border-radius:20px;
+  padding:1px 7px;
+  font-size:11px;
+  font-weight:bold;
+}
 .hero{text-align:center;padding:90px 20px 82px;background:radial-gradient(ellipse at 50% 0%,#17477d 0%,#102c55 32%,#080d18 78%)}
 .hero h1{font-size:clamp(34px,6vw,58px);line-height:1.1;margin-bottom:18px}
 .hero h1 span{color:var(--blue)}
@@ -99,7 +108,8 @@ footer{text-align:center;padding:28px 15px;background:#101a2d;color:#9eb2ce;marg
     <a href="#tournois">Tournois</a>
     <a href="#boutique">Boutique</a>
     <a href="#communaute">Communauté</a>
-    <a href="#messages">Messages</a>
+   <a href="#messages">Messages</a>
+<a href="#messages" id="notification-link">🔔 Notifications <span id="notification-count" class="notification-count hidden">0</span></a>
     <a href="#profil">Mon profil</a>
     <a href="#compte">Mon compte</a>
   </nav>
