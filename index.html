@@ -728,7 +728,9 @@ async function ouvrirConversation(id, pseudo) {
   document.getElementById("message-chat-title").textContent = "Discussion avec " + pseudo;
   document.getElementById("message-input").disabled = false;
   document.getElementById("message-send").disabled = false;
+
   await chargerMessages();
+  await marquerNotificationsLues();
 
   if (messagesPolling) clearInterval(messagesPolling);
   messagesPolling = setInterval(() => {
@@ -737,7 +739,6 @@ async function ouvrirConversation(id, pseudo) {
 
   await chargerConversations();
 }
-
 async function chargerMessages() {
   if (!conversationActive || !utilisateurConnecte) return;
   const idConversation = conversationActive;
