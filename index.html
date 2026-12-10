@@ -347,7 +347,7 @@ function afficherMessage(id, message) {
   const { data: joueur, error } = await supabase
     .from("profiles")
     .select("id, username, avatar, favorite_game, level, xp, win")
-    .eq("id", userId)
+  .eq("username", userId)
     .single();
 
   if (error || !joueur) {
@@ -544,7 +544,7 @@ name.style.cursor = "pointer";
 name.style.color = "#42a5ff";
 name.title = "Voir le profil de " + player.username;
 name.addEventListener("click", () => {
-  ouvrirProfilPublic(player.id);
+ ouvrirProfilPublic(player.username);
 });
       const stats = document.createElement("span");
       stats.className = "leaderboard-stats";
