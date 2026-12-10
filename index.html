@@ -668,6 +668,26 @@ async function ouvrirOuCreerConversation(joueur) {
 }
 
 async function ouvrirConversation(id, pseudo) {
+  async function chargerNotifications() {
+  if (!utilisateurConnecte) return;
+
+  const compteur = document.getElementById("notification-count");
+  if (!compteur) return;
+
+  const { count, error } = await supabaseClient
+    .from("notifications")
+    .select("*", { count: "exact", head: true })
+    .eq("user_id", utilisateurConnecte.id)
+    .eq("read", false);
+
+  if (error) {
+    console.error("Chargement des notifications :", error);
+    return;
+  }
+
+  compteur.textContent = count || 0;
+  compteur.classList.toggle("hidden", !count);
+}
   conversationActive = id;
   document.getElementById("message-chat-title").textContent = "Discussion avec " + pseudo;
   document.getElementById("message-input").disabled = false;
