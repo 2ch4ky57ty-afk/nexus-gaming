@@ -286,6 +286,45 @@ footer{text-align:center;padding:28px 15px;background:#101a2d;color:#9eb2ce;marg
     </div>
   </div>
 </section>
+  <!-- FENÊTRE PROFIL PUBLIC -->
+<div id="public-profile-modal" class="hidden" style="
+  position:fixed;inset:0;z-index:1000;
+  background:rgba(0,0,0,.85);
+  display:flex;align-items:center;justify-content:center;
+  padding:20px;
+">
+  <div class="card" style="width:100%;max-width:500px;position:relative">
+    <button type="button" onclick="fermerProfilPublic()" style="
+      position:absolute;right:12px;top:12px;
+      background:#087cf0;color:white;border:0;
+      border-radius:7px;padding:8px 12px;cursor:pointer
+    ">✖ Fermer</button>
+
+    <div style="text-align:center;padding-top:20px">
+      <div id="public-profile-avatar" style="font-size:55px">🎮</div>
+      <h2 id="public-profile-username">Joueur NEXUS</h2>
+      <p id="public-profile-game" class="section-intro">Jeu favori</p>
+    </div>
+
+    <div class="profile-stats">
+      <div class="stat-box">
+        <div class="stat-value" id="public-profile-level">1</div>
+        <div class="stat-label">Niveau</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value" id="public-profile-xp">0</div>
+        <div class="stat-label">XP</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value" id="public-profile-wins">0</div>
+        <div class="stat-label">Victoires</div>
+      </div>
+    </div>
+
+    <h3 style="color:#42a5ff">🏅 Badges</h3>
+    <div id="public-profile-badges" class="badge-list"></div>
+  </div>
+</div>
 </main>
 
 <footer><p>© 2026 NEXUS GAMING - Tous droits réservés</p><p>La communauté gaming.</p></footer>
@@ -304,7 +343,46 @@ function afficherMessage(id, message) {
 }
 
 // Charge les données du joueur depuis son propre profil Supabase.
-async function afficherProfil(user) {
+  async function ouvrirProfilPublic(userId) {
+  const { data: joueur, error } = await supabase
+    .from("profiles")
+    .select("id, username, avatar, favorite_game, level, xp, win")
+    .eq("id", userId)
+    .single();
+
+  if (error || !joueur) {
+    alert("Impossible de charger ce profil.");
+    return;
+  }
+
+  document.getElementById("public-profile-avatar").textContent =
+    joueur.avatar || "🎮";
+
+  document.getElementById("public-profile-username").textContent =
+    joueur.username || "Joueur NEXUS";
+
+  document.getElementById("public-profile-game").textContent =
+    "🎮 " + (joueur.favorite_game || "Aucun jeu favori");
+
+  document.getElementById("public-profile-level").textContent =
+    joueur.level || 1;
+
+  document.getElementById("public-profile-xp").textContent =
+    joueur.xp || 0;
+
+  document.getElementById("public-profile-wins").textContent =
+    joueur.win || 0;
+
+  document.getElementById("public-profile-badges").textContent =
+    "🏅 Membre NEXUS";
+
+  document.getElementById("public-profile-modal").classList.remove("hidden");
+}
+
+function fermerProfilPublic() {
+  document.getElementById("public-profile-modal").classList.add("hidden");
+}
+  async function afficherProfil(user) {
   utilisateurConnecte = user;
   demarrerActualisationNotifications();
   const metadata = user.user_metadata || {};
