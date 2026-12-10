@@ -306,6 +306,7 @@ function afficherMessage(id, message) {
 // Charge les données du joueur depuis son propre profil Supabase.
 async function afficherProfil(user) {
   utilisateurConnecte = user;
+  demarrerActualisationNotifications();
   const metadata = user.user_metadata || {};
   const { data: profile, error } = await supabaseClient
     .from("profiles")
@@ -407,6 +408,13 @@ async function deconnexion() {
   if (error) { message.textContent = error.message; return; }
   utilisateurConnecte = null;
   arreterActualisationMessages();
+  if (notificationsPolling) {
+  clearInterval(notificationsPolling);
+  notificationsPolling = null;
+}
+
+document.getElementById("notification-count").textContent = "0";
+document.getElementById("notification-count").classList.add("hidden");
   conversationActive = null;
   mesConversations = [];
   message.textContent = "Déconnexion réussie !";
@@ -517,6 +525,7 @@ function filtrerJeuxNexus() {
 let mesConversations = [];
 let conversationActive = null;
 let messagesPolling = null;
+  let notificationsPolling = null;
 let rechercheTimer = null;
 
 function arreterActualisationMessages() {
@@ -666,9 +675,7 @@ async function ouvrirOuCreerConversation(joueur) {
   await ouvrirConversation(data.id, joueur.username);
   status.textContent = "Conversation créée !";
 }
-
-async function ouvrirConversation(id, pseudo) {
-  async function chargerNotifications() {
+async function chargerNotifications() {
   if (!utilisateurConnecte) return;
 
   const compteur = document.getElementById("notification-count");
@@ -688,6 +695,35 @@ async function ouvrirConversation(id, pseudo) {
   compteur.textContent = count || 0;
   compteur.classList.toggle("hidden", !count);
 }
+function demarrerActualisationNotifications() {
+  if (notificationsPolling) clearInterval(notificationsPolling);
+
+  chargerNotifications();
+
+  notificationsPolling = setInterval(() => {
+    if (utilisateurConnecte) {
+      chargerNotifications();
+    }
+  }, 5000);
+}
+async function marquerNotificationsLues() {
+  if (!utilisateurConnecte || !conversationActive) return;
+
+  const { error } = await supabaseClient
+    .from("notifications")
+    .update({ read: true })
+    .eq("user_id", utilisateurConnecte.id)
+    .eq("conversation_id", conversationActive)
+    .eq("read", false);
+
+  if (error) {
+    console.error("Mise à jour des notifications :", error);
+    return;
+  }
+
+  await chargerNotifications();
+}
+async function ouvrirConversation(id, pseudo) {
   conversationActive = id;
   document.getElementById("message-chat-title").textContent = "Discussion avec " + pseudo;
   document.getElementById("message-input").disabled = false;
@@ -773,6 +809,7 @@ async function envoyerMessage() {
   input.value = "";
   afficherMessage("message-status", "");
   await chargerMessages();
+  await marquerNotificationsLues();
 }
 
 async function restaurerSession() {
