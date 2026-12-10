@@ -346,7 +346,7 @@ function afficherMessage(id, message) {
 async function ouvrirProfilPublic(username) {
   const { data: joueur, error } = await supabaseClient
     .from("profiles")
-    .select("id, username, avatar, favorite_game, level, xp, win")
+   .select("id, username, favorite_game, level, xp, win")
     .eq("username", username)
     .single();
 
@@ -361,7 +361,7 @@ if (error || !joueur) {
 }
 
   document.getElementById("public-profile-avatar").textContent =
-    joueur.avatar || "🎮";
+   "🎮";
 
   document.getElementById("public-profile-username").textContent =
     joueur.username || "Joueur NEXUS";
