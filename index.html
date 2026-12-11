@@ -346,28 +346,27 @@ function afficherMessage(id, message) {
 async function ouvrirProfilPublic(username) {
   const { data: joueur, error } = await supabaseClient
     .from("profiles")
-   .select("id, username, favorite_game, level, xp, win")
+    .select("id, username, level, xp, win")
     .eq("username", username)
     .single();
 
-if (error || !joueur) {
-  alert(
-    error
-      ? "Erreur Supabase : " + error.message
-      : "Aucun profil trouvé pour : " + username
-  );
-  console.error("Erreur profil public :", error);
-  return;
-}
+  if (error || !joueur) {
+    alert(
+      error
+        ? "Erreur Supabase : " + error.message
+        : "Aucun profil trouvé pour : " + username
+    );
+    console.error("Erreur profil public :", error);
+    return;
+  }
 
-  document.getElementById("public-profile-avatar").textContent =
-   "🎮";
+  document.getElementById("public-profile-avatar").textContent = "🎮";
 
   document.getElementById("public-profile-username").textContent =
     joueur.username || "Joueur NEXUS";
 
   document.getElementById("public-profile-game").textContent =
-    "🎮 " + (joueur.favorite_game || "Aucun jeu favori");
+    "🎮 Joueur NEXUS";
 
   document.getElementById("public-profile-level").textContent =
     joueur.level || 1;
